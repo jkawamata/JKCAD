@@ -1,8 +1,8 @@
 # JKCAD｜情報・技術科のための3D CAD
 
-**V3.66（ベータ版）**
+**V3.67（ベータ版）**
 
-[**ブラウザでJKCADを起動**](https://jkawamata.github.io/JKCAD/)　｜　[オフライン用HTMLをダウンロード](https://github.com/jkawamata/JKCAD/releases/download/v3.66-beta/JK_CAD.html)
+[**ブラウザでJKCADを起動**](https://jkawamata.github.io/JKCAD/)　｜　[オフライン用HTMLをダウンロード](https://github.com/jkawamata/JKCAD/releases/download/v3.67-beta/JK_CAD.html)
 
 [操作マニュアルを読む](https://jkawamata.github.io/JKCAD/docs/JKCAD_Manual_V3.66.html)　｜　[印刷用PDF（A4・22ページ）](./docs/JKCAD_Manual_V3.66.pdf)
 
@@ -19,7 +19,7 @@ JKCADは、情報・技術科の授業での活用を想定して開発された
 
 オンラインで試すには、[JKCADを起動](https://jkawamata.github.io/JKCAD/) してください。オフラインで使う場合は次の手順で本体を保存します。
 
-1. [JK_CAD.html](https://github.com/jkawamata/JKCAD/releases/download/v3.66-beta/JK_CAD.html) をダウンロードします。
+1. [JK_CAD.html](https://github.com/jkawamata/JKCAD/releases/download/v3.67-beta/JK_CAD.html) をダウンロードします。
 2. 保存した `JK_CAD.html` を、WebGL 2に対応したブラウザで開きます。
 3. 画面左上のJKCADアイコンをクリックすると、操作の説明や「外部通信・ライセンス」を確認できます。
 
