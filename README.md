@@ -1,8 +1,8 @@
 # JKCAD｜情報・技術科のための3D CAD
 
-**V3.72（ベータ版）**
+**V3.92（ベータ版）**
 
-[**ブラウザでJKCADを起動**](https://jkawamata.github.io/JKCAD/)　｜　[オフライン用HTMLをダウンロード](https://github.com/jkawamata/JKCAD/releases/download/v3.72-beta/JK_CAD.html)
+[**ブラウザでJKCADを起動**](https://jkawamata.github.io/JKCAD/)　｜　[オフライン用HTMLをダウンロード](https://github.com/jkawamata/JKCAD/releases/download/v3.92-beta/JK_CAD.html)
 
 [操作マニュアルを読む（V3.66）](https://jkawamata.github.io/JKCAD/docs/JKCAD_Manual_V3.66.html)　｜　[印刷用PDF（A4・22ページ）](./docs/JKCAD_Manual_V3.66.pdf)
 
@@ -19,7 +19,7 @@ JKCADは、情報・技術科の授業での活用を想定して開発された
 
 オンラインで試すには、[JKCADを起動](https://jkawamata.github.io/JKCAD/) してください。オフラインで使う場合は次の手順で本体を保存します。
 
-1. [JK_CAD.html](https://github.com/jkawamata/JKCAD/releases/download/v3.72-beta/JK_CAD.html) をダウンロードします。
+1. [JK_CAD.html](https://github.com/jkawamata/JKCAD/releases/download/v3.92-beta/JK_CAD.html) をダウンロードします。
 2. 保存した `JK_CAD.html` を、WebGL 2に対応したブラウザで開きます。
 3. 画面左上のJKCADアイコンをクリックすると、操作の説明や「外部通信・ライセンス」を確認できます。
 
@@ -72,9 +72,9 @@ V3.71以降は自動保存にもgzipを使います。V3.70で退避した非圧
 
 作図を確定して操作が約1秒止まると、最新の設計1件をブラウザ内のIndexedDBに退避します。加工やドラッグの途中は待ち、未保存の変更があれば10秒ごとに再確認します。退避した作品やファイル名を外部へ送信しません。
 
-- 同じブラウザの同じプロファイルで同じJKCADを開くと、前回の作品を自動で読み込みます。復旧画面に表示された名前と日時を確認し、「続きから作業する」を選びます。元に戻す・やり直しの履歴は復旧しません。
+- 同じブラウザの同じプロファイルで同じJKCADを開くと、前回の作品を自動で読み込みます。復元に成功すると、確認画面を出さずに作業を再開できます。元に戻す・やり直しの履歴は復旧しません。
 - フォルダメニューで自動保存の状態を確認できます。手動で保存したファイルは自動更新されません。ブラウザのデータ削除や保存容量の不足に備え、作品は別途 `.jkcad` 形式で保存してください。オンライン版とダウンロード版では退避先が異なる場合があります。
-- **共有端末では**、他の利用者が同じブラウザで作品を開けます。授業の最後にファイル保存を確認し、「新規」で退避データを消してください。起動時にも「退避データを削除して新規作成」を選べます。
+- **共有端末では**、他の利用者が同じブラウザで作品を開けます。授業の最後にファイル保存を確認し、「新規」で退避データを消してください。
 
 ### ファイルの種類
 
