@@ -1,8 +1,8 @@
 # JKCAD｜情報・技術科のための3D CAD
 
-**V3.92（ベータ版）**
+**V4.24（ベータ版）**
 
-[**ブラウザでJKCADを起動**](https://jkawamata.github.io/JKCAD/)　｜　[オフライン用HTMLをダウンロード](https://github.com/jkawamata/JKCAD/releases/download/v3.92-beta/JK_CAD.html)
+[**ブラウザでJKCADを起動**](https://jkawamata.github.io/JKCAD/)　｜　[オフライン用HTMLをダウンロード](https://github.com/jkawamata/JKCAD/releases/download/v4.24-beta/JK_CAD.html)
 
 [操作マニュアルを読む（V3.66）](https://jkawamata.github.io/JKCAD/docs/JKCAD_Manual_V3.66.html)　｜　[印刷用PDF（A4・22ページ）](./docs/JKCAD_Manual_V3.66.pdf)
 
@@ -19,7 +19,7 @@ JKCADは、情報・技術科の授業での活用を想定して開発された
 
 オンラインで試すには、[JKCADを起動](https://jkawamata.github.io/JKCAD/) してください。オフラインで使う場合は次の手順で本体を保存します。
 
-1. [JK_CAD.html](https://github.com/jkawamata/JKCAD/releases/download/v3.92-beta/JK_CAD.html) をダウンロードします。
+1. [JK_CAD.html](https://github.com/jkawamata/JKCAD/releases/download/v4.24-beta/JK_CAD.html) をダウンロードします。
 2. 保存した `JK_CAD.html` を、WebGL 2に対応したブラウザで開きます。
 3. 画面左上のJKCADアイコンをクリックすると、操作の説明や「外部通信・ライセンス」を確認できます。
 
@@ -35,6 +35,12 @@ JKCADは、情報・技術科の授業での活用を想定して開発された
 4. フォルダアイコンから「名前を付けて保存」を選び、作品を `.jkcad` 形式で保存します。
 
 **授業での問い**　引き上げ量を10 mmに変えると、正面・上・横から見た図のうち、どの図が変わるでしょうか。予想してから、4画面表示で確かめてみましょう。
+
+## V4.24で使える操作
+
+- **追加平面**　辺1本を選ぶと、その辺を軸に角度を調整できます。辺1本と1点、または一直線上にない3点を選ぶと、それらを通る平面を作れます。CTRL＋クリックで選択を追加・解除し、直線の中央をCTRL＋クリックすると中点を選べます。
+- **素材**　ボディを右クリックして、白い磁器を含む12種類から選べます。
+- **スケッチ**　Shiftを押すとグリッドへのスナップだけを解除できます。辺の一部を消すにはスペースキーを押しながらドラッグします。
 
 ## 主な機能
 
