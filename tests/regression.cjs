@@ -67,5 +67,7 @@ function run(suites){
 module.exports={run};
 if(require.main===module)run({
  ...require('./rotated-dimensions.cjs'),
- ...require('./cut-selection.cjs')
+ ...require('./cut-selection.cjs'),
+ ...require('./body-carve.cjs'),
+ ...require('./sketch-plane.cjs')
 });
