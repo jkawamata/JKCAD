@@ -1,8 +1,8 @@
 # JKCAD｜情報・技術科のための3D CAD
 
-**V4.24（ベータ版）**
+**V4.27（ベータ版）**
 
-[**ブラウザでJKCADを起動**](https://jkawamata.github.io/JKCAD/)　｜　[オフライン用HTMLをダウンロード](https://github.com/jkawamata/JKCAD/releases/download/v4.24-beta/JK_CAD.html)
+[**ブラウザでJKCADを起動**](https://jkawamata.github.io/JKCAD/)　｜　[オフライン用HTMLをダウンロード](https://github.com/jkawamata/JKCAD/releases/download/v4.27-beta/JK_CAD.html)
 
 [操作マニュアルを読む（V3.66）](https://jkawamata.github.io/JKCAD/docs/JKCAD_Manual_V3.66.html)　｜　[印刷用PDF（A4・22ページ）](./docs/JKCAD_Manual_V3.66.pdf)
 
@@ -19,7 +19,7 @@ JKCADは、情報・技術科の授業での活用を想定して開発された
 
 オンラインで試すには、[JKCADを起動](https://jkawamata.github.io/JKCAD/) してください。オフラインで使う場合は次の手順で本体を保存します。
 
-1. [JK_CAD.html](https://github.com/jkawamata/JKCAD/releases/download/v4.24-beta/JK_CAD.html) をダウンロードします。
+1. [JK_CAD.html](https://github.com/jkawamata/JKCAD/releases/download/v4.27-beta/JK_CAD.html) をダウンロードします。
 2. 保存した `JK_CAD.html` を、WebGL 2に対応したブラウザで開きます。
 3. 画面左上のJKCADアイコンをクリックすると、操作の説明や「外部通信・ライセンス」を確認できます。
 
@@ -36,7 +36,13 @@ JKCADは、情報・技術科の授業での活用を想定して開発された
 
 **授業での問い**　引き上げ量を10 mmに変えると、正面・上・横から見た図のうち、どの図が変わるでしょうか。予想してから、4画面表示で確かめてみましょう。
 
-## V4.24で使える操作
+## V4.27での変更点
+
+- **回転後の寸法変更**　スケッチを回転しても、図形の向きに沿って幅と縦の寸法を変更できます。
+- **フィレット**　スケッチの寸法を変えても角の丸みの半径を保ちます。半径を保てない寸法を指定した場合は、元の形状を維持してお知らせします。
+- **穴あけ切断**　同じ面に独立した円を複数描き、1つだけ範囲選択して「穴あけ切断」を押すと、その円だけが加工対象になります。切り取る面を確認してから「切断の深さを指定」に進みます。残りの円は次の加工に使えます。
+
+## 便利な操作
 
 - **追加平面**　辺1本を選ぶと、その辺を軸に角度を調整できます。辺1本と1点、または一直線上にない3点を選ぶと、それらを通る平面を作れます。CTRL＋クリックで選択を追加・解除し、直線の中央をCTRL＋クリックすると中点を選べます。
 - **素材**　ボディを右クリックして、白い磁器を含む12種類から選べます。
@@ -110,6 +116,10 @@ JKCADは、データの取り扱いについて、一般社団法人ギジュツ
 ## 不具合の報告
 
 [Issues](https://github.com/jkawamata/JKCAD/issues) で不具合を報告する際は、JKCADのバージョン、OSとブラウザ、直前の操作、期待した結果と実際の結果をお知らせください。公開する画面写真やファイルに氏名・学校名などが含まれていないかご確認ください。
+
+## 開発用の自動テスト
+
+リポジトリを取得し、Node.js が使える環境で `node tests/regression.cjs` を実行すると、回転後の寸法、フィレット半径、穴あけ切断の対象をまとめて検証できます。Macでは `tests/JKCAD-tests.command` からも実行できます。アプリの利用には Node.js は不要です。
 
 ## 開発者・ライセンス
 
