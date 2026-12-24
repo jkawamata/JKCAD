@@ -5,7 +5,8 @@ function testSectionStart({file,block}){
  const code=[
   block('const add=(a,b)=>','function cap(q)'),'const plane=frame(Z);this.plane=plane;',
   block('const sketch=()=>stage','function tell('),'this.current=current;',
-  block('function rotatePoint(','function interpolateRotation('),
+  block('function rotation(','function interpolateRotation('),
+  block('function composePose(','function recordTurn('),
   block('function setSection(values,','for(const [i,key]'),
   block('function sectionVisible()', 'function sectionParts('),
   block('function sketchPlaneKind()', 'const paintRGB='),

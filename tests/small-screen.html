@@ -16,13 +16,41 @@ const frame=document.querySelector('iframe'),log=document.querySelector('#result
 const sizes=[
  [1024,600],[390,844],[1280,720],[320,640],[360,800],[414,896],[600,800],[375,667],
  [1366,768],[768,1024],[820,1180],[800,600],[786,600],[785,600],[680,600],[679,600],
- [375,812],[844,390],[667,375],[1024,768],[1280,800],[1200,650],[360,740],[412,915]
+ [375,812],[844,390],[667,375],[1024,768],[1280,800],[1200,650],[360,740],[412,915],
+ [1199,720],[1440,900],[1920,1080]
 ];
 // Use a sandboxed document with its own viewport. No access to saved designs or the parent DOM.
 async function probe(){
  const el=id=>document.getElementById(id),errors=new Set();
  const wait=()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(done))));
+ const bar=el('commands'),groups=[...bar.querySelectorAll('section')];
+ function centered(){
+  const bounds=bar.getBoundingClientRect(),gap=parseFloat(getComputedStyle(bar).columnGap);
+  let first,prev;
+  function checkRow(){
+   if(first&&Math.abs((first.left+prev.right-innerWidth)/2)>1)errors.add('アイコン列が画面中央からずれています')
+  }
+  for(const group of groups){
+   const r=group.getBoundingClientRect(),id=group.id;
+   if(!group.querySelector('button:not([hidden])')){
+    if(r.width||r.height)errors.add(id+'が空き幅を残しています');
+    continue
+   }
+   const sameRow=prev&&Math.abs(prev.top-r.top)<1;
+   if(!r.width||r.left<bounds.left-1||r.right>bounds.right+1)errors.add(id+'が上部のツールバーからはみ出しています');
+   if(sameRow){
+    if(Math.abs(r.left-prev.right-gap)>1)errors.add(id+'の前に余分な隙間があります')
+   }else{
+    checkRow();
+    if(prev&&prev.right-first.left+gap+r.width<bounds.width-1)errors.add(id+'が不要に折り返されています');
+    first=r
+   }
+   prev=r
+  }
+  checkRow()
+ }
  function check(){
+  centered();
   const root=document.documentElement;
   if(root.scrollWidth>innerWidth||root.scrollHeight>innerHeight)errors.add('ページ全体がはみ出しています');
   function visible(node,label){
@@ -53,6 +81,25 @@ async function probe(){
  }
  try{
   await document.fonts.ready;await wait();
+  const rect=id=>el(id).getBoundingClientRect();
+  const visibleTools=()=>[...el('commands').querySelectorAll('button:not([hidden])')];
+  if(visibleTools().length!==10||!el('raise').hidden)errors.add('起動時のツールバーが作図用の10個に絞られていません');
+  // Exercise every combination of the three groups, including a body with
+  // only the five combine/group commands. Restore the startup state immediately.
+  const original=[...bar.querySelectorAll('button')].map(b=>[b,b.hidden]);
+  try{
+   for(let mask=0;mask<8;mask++){
+    groups.slice(1).forEach((group,i)=>{
+     for(const b of group.querySelectorAll('button'))b.hidden=!(mask&(1<<i))
+    });
+    centered()
+   }
+  }finally{for(const [b,hidden] of original)b.hidden=hidden}
+  function stable(){
+   centered();
+   if(!el('sketchBox').hidden&&rect('sketchBox').right>rect('rect').left+1)errors.add('範囲選択と長方形の順序が違います');
+   for(const b of visibleTools())if(b.disabled&&b.id!=='topSketch')errors.add('無効なボタンが残っています '+b.id)
+  }
   for(const id of ['single','four']){
    el(id).click();await wait();
    if(el(id).getAttribute('aria-pressed')!=='true')throw Error('表示を切り替えられません。');
@@ -63,7 +110,18 @@ async function probe(){
   check();
   el('single').click();await wait();
   if(el('single').getAttribute('aria-pressed')!=='true')throw Error('スケッチ中の1面表示に切り替えられません。');
-  check()
+  check();stable();
+  el('sample').click();await wait();
+  if(!rect('raise').width||el('raise').disabled)errors.add('閉じた作例で引き上げが表示されません');
+  check();stable();
+  const before=visibleTools().map(b=>[b.id,rect(b.id)]);
+  el('measureToggle').click();await wait();
+  if(el('measureToggle').getAttribute('aria-pressed')!=='true')errors.add('測定を開始できません');
+  for(const [id,pos] of before){
+   const current=rect(id);
+   if(!current.width||Math.abs(current.x-pos.x)>1||Math.abs(current.y-pos.y)>1)errors.add('測定中に移動または消えたボタン '+id)
+  }
+  el('measureToggle').click();await wait();stable()
  }catch(e){errors.add(e.message)}
  parent.postMessage({layoutTest:true,width:innerWidth,height:innerHeight,errors:[...errors]},'*')
 }

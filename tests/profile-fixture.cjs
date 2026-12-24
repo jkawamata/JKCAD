@@ -24,6 +24,7 @@ module.exports=function profileFixture({file,block}){
   block('function pullParts(','function rotatedParts('),
   block('function assignNewBodies(','function spinTail('),
   block('function faceRims(','function wallSection('),
+  block('function unionShell(','function combineShells('),
   block('function matchesFace(','function cutFromSection('),
   block('function throughLength(','function setLiftAngles('),
   block('function expandSketch(','function choiceMembers('),

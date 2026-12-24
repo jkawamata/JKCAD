@@ -25,6 +25,8 @@ function testPlane({file,block}){
   block('function screenPanY()', "$('normal').onclick"),block('function camera(v,center)', 'function inside('),
   block('function project(v)', 'function hit('),block('function sketchMap(f=', 'function drawGrid('),
   block('function sketchPlaneKind()', '// Split collinear edges'),
+  block('function rotation(','function interpolateRotation('),
+  block('function composePose(','function recordTurn('),
   block('function sketchCamera(', 'let editing=null,original=null;'),
   block('function waiting()', '// Filters may coexist.'),
   block('function pickSurface(', 'function drawDraft('),

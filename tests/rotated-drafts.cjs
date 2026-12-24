@@ -5,7 +5,7 @@ const profileFixture=require('./profile-fixture.cjs');
 function testRotatedDrafts(source){
  const create=profileFixture(source),{file,block}=source;
  const code=[
-  block('function rotatePoint(','function restoreView('),
+  block('function rotation(','function restoreView('),
   block('function viewSnapshot(){','\n'),
   block('function sketchCamera(','function copyPoint('),
   block('function snapshot(){',"document.addEventListener('keydown'"),
