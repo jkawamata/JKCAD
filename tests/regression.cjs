@@ -30,7 +30,7 @@ function loadSource(file){
  return {file,block}
 }
 
-function run(suites){
+async function run(suites){
  let source;
  try{
   const file=process.argv[2]||latestBeta();
@@ -45,7 +45,7 @@ function run(suites){
  let passed=0;
  for(const [name,test] of Object.entries(suites)){
   try{
-   const detail=test(source);
+   const detail=await test(source);
    results.push('合格　'+name+'\n　　　'+detail);
    passed++;
   }catch(e){
@@ -67,7 +67,15 @@ function run(suites){
 module.exports={run};
 if(require.main===module)run({
  ...require('./rotated-dimensions.cjs'),
+ ...require('./rotated-drafts.cjs'),
  ...require('./cut-selection.cjs'),
+ ...require('./raise-selection.cjs'),
  ...require('./body-carve.cjs'),
+ ...require('./carve-split.cjs'),
+ ...require('./zero-thickness.cjs'),
+ ...require('./history-render.cjs'),
+ ...require('./3mf-colors.cjs'),
+ ...require('./stl-bodies.cjs'),
+ ...require('./section-start.cjs'),
  ...require('./sketch-plane.cjs')
 });

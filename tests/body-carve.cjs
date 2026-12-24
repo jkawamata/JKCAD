@@ -86,7 +86,7 @@ function testChoices(cad,file,block,plate,tool,other,checkShell){
  warning.addEventListener=(event,fn)=>{warning.closeWith=value=>{warning.returnValue=value;warning.open=false;fn()}};
  warning.showModal=()=>{warning.open=true};
  Object.assign(cad,{$,window:{addEventListener:noop},Option:class{},picked:new Set(),stock:original,mesh:{parts:original},
-  pickKind:'face',pickModes:new Set(['face','body']),stage:'body',p:[],history:[],references:[],bodyPoses:new Map([[3,{}]]),
+  pickKind:'face',pickModes:new Set(['face','body']),stage:'body',renderer:noop,p:[],history:[],references:[],bodyPoses:new Map([[3,{}]]),
   bodyColors:new Map([[7,'#008888']]),bodyFinishes:new Map(),finishOptions:new Map(),joinedIds:new Set(),nextPart:22,
   rotationOpen:()=>false,sketch:()=>false,draw:()=>cad.syncBodyChoice(),tell:noop,syncPickModes:noop,closeBodyMenu:noop,
   requestAnimationFrame:fn=>fn(),showDrawHint:message=>{cad.hint=message},
@@ -121,6 +121,22 @@ function testChoices(cad,file,block,plate,tool,other,checkShell){
  click('carveSwap');assert.deepEqual([...cad.picked],[3,7]);
  click('choiceCancel');assert.equal(cad.mesh.parts,original);assert.equal(cad.undoCount(),0);
  assert.equal(cad.pickKind,'face');assert.equal(cad.picked.size,0);
+ // Tangency must leave the target, the die and history intact for either keep setting.
+ const rim=Array.from({length:96},(_,i)=>[5+5*Math.cos(i*Math.PI/48),5*Math.sin(i*Math.PI/48)]);
+ const die=cad.prism(cad.plane,rim,0,20,true);
+ for(const p of die)p.face.owner=3;
+ const tangent=plate.concat(die);
+ cad.stock=cad.mesh.parts=tangent;
+ for(const keep of [false,true]){
+  click('carve');cad.pickSurface(7,0);cad.pickSurface(3,0);
+  $('carveKeep').checked=keep;$('carveKeep').onchange?.();apply();
+  assert.match($('choiceHint').textContent,/肉厚が0/);
+  assert.equal(cad.stock,tangent);assert.equal(cad.mesh.parts,tangent);
+  assert.equal(cad.history.length,0);assert.equal(cad.undoCount(),0);assert.deepEqual(uploads,[]);
+  assert.equal($('carveKeep').checked,keep);assert.deepEqual([...cad.picked],[7,3]);
+  click('choiceCancel')
+ }
+ cad.stock=cad.mesh.parts=original;
  // A failed operation leaves the original mesh intact and allows reselection.
  click('carve');cad.pickSurface(21,0);cad.pickSurface(3,0);apply();
  assert.match($('choiceHint').textContent,/重な/);assert.equal(cad.stock,original);

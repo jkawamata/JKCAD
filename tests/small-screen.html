@@ -1,0 +1,103 @@
+<!doctype html><html lang="ja"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JKCAD 小画面の自動検証</title>
+<style>
+body{font:15px/1.6 system-ui,sans-serif;margin:25px;color:#17354c}
+h1{font-size:21px}pre{white-space:pre-wrap;max-height:20vh;overflow:auto}iframe{display:block;transform-origin:top left;border:0}
+#preview{overflow:hidden;width:min(100%,640px);height:425px;border:1px solid #cadce3}
+</style>
+<h1>JKCAD 小画面の自動検証</h1>
+<p>検証するJKCADのHTMLファイルを選んでください。テスト中の設計データは保存しません。</p>
+<input type="file" id="source" accept=".html">
+<pre id="results" aria-live="polite"></pre>
+<div id="preview"><iframe title="検証中のJKCAD" sandbox="allow-scripts"></iframe></div>
+<script>
+const frame=document.querySelector('iframe'),log=document.querySelector('#results');
+const sizes=[
+ [1024,600],[390,844],[1280,720],[320,640],[360,800],[414,896],[600,800],[375,667],
+ [1366,768],[768,1024],[820,1180],[800,600],[786,600],[785,600],[680,600],[679,600],
+ [375,812],[844,390],[667,375],[1024,768],[1280,800],[1200,650],[360,740],[412,915]
+];
+// Use a sandboxed document with its own viewport. No access to saved designs or the parent DOM.
+async function probe(){
+ const el=id=>document.getElementById(id),errors=new Set();
+ const wait=()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(done))));
+ function check(){
+  const root=document.documentElement;
+  if(root.scrollWidth>innerWidth||root.scrollHeight>innerHeight)errors.add('ページ全体がはみ出しています');
+  function visible(node,label){
+   const r=node.getBoundingClientRect();
+   if(!r.width||!r.height||r.left<-.5||r.top<-.5||r.right>innerWidth+.5||r.bottom>innerHeight+.5)
+    errors.add(label+'の一部が画面外です');
+   return r
+  }
+  function hit(node,x,y,label){
+   const target=document.elementFromPoint(x,y);
+   if(!node.contains(target))errors.add(label+'の前に'+(target?.id||target?.tagName||'画面外')+'があります')
+  }
+  const cam=el('perspective'),a=visible(cam,'カメラ'),cube=el('viewCube'),b=visible(cube,'視点キューブ');
+  if(a.bottom>b.top+.5)errors.add('カメラとキューブの操作領域が重なっています');
+  for(const x of [.2,.5,.8])for(const y of [.2,.5,.8])hit(cam,a.x+a.width*x,a.y+a.height*y,'カメラ');
+  hit(cube,b.x+b.width/2,b.y+b.height/2,'視点キューブ');
+  if(innerWidth===1024&&innerHeight===600)hit(cam,997,22,'カメラ (997,22)');
+  for(const node of document.querySelectorAll('#commands button:not([hidden]),#aboutButton,#modes button:not([hidden]),#controls button:not([hidden]),#leftDock summary')){
+   const label=node.id||node.getAttribute('aria-label')||node.tagName;
+   const r=visible(node,label);
+   hit(node,r.x+r.width/2,r.y+r.height/2,label)
+  }
+  for(const node of document.querySelectorAll('footer,footer span:not(:empty)'))visible(node,'下部の表示');
+  const bottom=document.querySelector('footer').getBoundingClientRect().top;
+  for(const id of ['leftDock','controls']){
+   if(el(id).getBoundingClientRect().bottom>bottom+1)errors.add(id+'が下部の表示と重なっています')
+  }
+ }
+ try{
+  await document.fonts.ready;await wait();
+  for(const id of ['single','four']){
+   el(id).click();await wait();
+   if(el(id).getAttribute('aria-pressed')!=='true')throw Error('表示を切り替えられません。');
+   check()
+  }
+  el('rect').click();await wait();
+  if(el('sketchBox').hidden)throw Error('スケッチを開始できません。');
+  check();
+  el('single').click();await wait();
+  if(el('single').getAttribute('aria-pressed')!=='true')throw Error('スケッチ中の1面表示に切り替えられません。');
+  check()
+ }catch(e){errors.add(e.message)}
+ parent.postMessage({layoutTest:true,width:innerWidth,height:innerHeight,errors:[...errors]},'*')
+}
+async function test(html){
+ let passed=0;log.textContent='';
+ if(!html.includes('id="viewCube"')||!html.includes('</html>')){
+  log.textContent='JKCADのHTMLファイルを選択してください。';return
+ }
+ const source=html.replace('const [scheduleRecovery,flushRecovery]=installRecovery();','const scheduleRecovery=()=>{},flushRecovery=()=>{};');
+ for(const [width,height] of sizes){
+  frame.width=width;frame.height=height;frame.style.transform='scale('+Math.min(.5,frame.parentNode.clientWidth/width)+')';
+  // Offscreen sandboxed frames can stop receiving animation frames.
+  if(frame.getBoundingClientRect().top>=innerHeight)frame.scrollIntoView({block:'center'});
+  const report=new Promise(resolve=>{
+   function onMessage(e){
+    if(e.source!==frame.contentWindow||!e.data?.layoutTest)return;
+    clearTimeout(timer);removeEventListener('message',onMessage);resolve(e.data)
+   }
+   const timer=setTimeout(()=>{removeEventListener('message',onMessage);resolve({errors:['タイムアウト']})},10000);
+   addEventListener('message',onMessage)
+  });
+  frame.srcdoc=source.replace('</html>','<script>('+probe+')()<\/script></html>');
+  const result=await report;
+  if(result.width!==undefined&&(result.width!==width||result.height!==height))result.errors.push('表示領域が異なります');
+  if(!result.errors.length)passed++;
+  log.textContent+=width+' × '+height+'　'+(result.errors.length?result.errors.join('、'):'合格')+'\n'
+  log.scrollTop=log.scrollHeight
+ }
+ log.textContent+='合計　'+sizes.length+'件中'+passed+'件合格';
+ log.scrollTop=log.scrollHeight
+}
+document.querySelector('#source').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ e.target.disabled=true;
+ try{await test(await file.text())}finally{e.target.disabled=false;e.target.value=''}
+};
+</script></html>

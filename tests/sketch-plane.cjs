@@ -2,13 +2,13 @@
 const assert=require('node:assert/strict'),vm=require('node:vm');
 
 function testPlane({file,block}){
- const label={dataset:{}},noop=()=>{};
+ const label={dataset:{}},origin={},noop=()=>{};
  const trace=[],ctx={
   save:noop,restore:noop,beginPath:noop,moveTo:noop,lineTo:noop,closePath:noop,rect:noop,clip:noop,
   fill(){trace.push(this.fillStyle)},fillRect(){this.fill()},stroke(){trace.push(this.strokeStyle)}
  };
  const cad={
-  $:id=>{assert.equal(id,'planeStatus');return label},
+  $:id=>{if(id==='planeOrigin')return origin;assert.equal(id,'planeStatus');return label},
   floorCtx:ctx,floorCanvas:{hidden:false},groundSpec:null,groundOn:true,infiniteGround:false,
   groundHalfMM:100,groundSideMM:200,w:600,t:500,s:2,grid:10,turn:null,viewDrop:0,offset:[0,0,0],
   panX:0,panY:0,yaw:0,pitch:Math.PI/2,roll:0,four:false,panes:[],activePane:null,

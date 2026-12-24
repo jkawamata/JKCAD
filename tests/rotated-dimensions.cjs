@@ -179,6 +179,64 @@ function testRotation(source){
  return cases.length+'通りの作図 × '+angles.length+'角度、表示と実寸、再回転、取り消し・やり直し';
 }
 
+function testTrimmedRotation(source){
+ const {state:s}=dimensionFixture(source),{block,file}=source;
+ // Use the same retained perimeter, pivot selection and reset handlers as the sketch editor.
+ vm.runInContext([
+  block('function polygonRim(','function perimeterHit('),
+  block('function polygonPiece(','function trackRim('),
+  block('function endPivotPick(','// Use the same signed angle')
+ ].join('\n'),s,{filename:file});
+ s.positionPopup=s.turnInput.focus=()=>{};
+ function check(items,original,center,delta){
+  const rad=delta*Math.PI/180,c=Math.cos(rad),sin=Math.sin(rad);
+  assert.equal(items.length,original.length);
+  original.forEach(({mode,p,q},i)=>{
+   const item=items[i];assert.equal(item.mode,mode);assert.equal(item.q.length,q.length);
+   if(mode==='rectOpen')assert.deepEqual(Array.from(item.p[0].rimEnds),Array.from(p[0].rimEnds));
+   q.forEach(([x,y],j)=>{
+    const dx=x-center[0],dy=y-center[1];
+    near(item.q[j][0],center[0]+dx*c-dy*sin);
+    near(item.q[j][1],center[1]+dx*sin+dy*c)
+   })
+  })
+ }
+ function start(piece,group=false){
+  s.resetHistory();
+  const line=[[50,10],[60,20]];
+  Object.assign(s,{mode:piece.mode,p:piece.p,sketchAngle:piece.angle,others:group?[{mode:'line',p:line,q:line}]:[]});
+  const items=s.sketchItems();
+  s.angleEdit=s.sketchTurnState(items,group?[0,1]:[0],v=>v);
+  s.angleEdit.defaultCenter=s.angleEdit.center;
+  return items
+ }
+ const rect=(angle=0,start=.75,end=.25)=>s.polygonPiece('rect',[[0,0],[40,20]],angle,start,end);
+ {
+  // Remove x=10..30 on the bottom edge. The lower left corner must stay at (0,0).
+  const before=start(rect()),pivot=[0,0];
+  s.turnInput.valueAsNumber=90;s.endPivotPick({v:pivot});
+  const corner=s.angleEdit.current[0].q.at(-2);
+  assert(Math.hypot(...corner)<1e-8,'固定した左下の角が ('+corner.join(', ')+') mm に移動しました。');
+  check(s.angleEdit.current,before,pivot,90);
+  s.finishTurn(true);check(s.sketchItems(),before,pivot,90);
+  s.undo();check(s.sketchItems(),before,pivot,0);
+  s.redo();check(s.sketchItems(),before,pivot,90)
+ }
+ for(const group of [false,true]){
+  // This short remaining path has a different bounding center from the full rectangle.
+  const before=start(rect(30,.25,1.5),group),pivot=[-7,3];
+  const initial=group?0:30;
+  s.turnInput.valueAsNumber=-17.5;s.endPivotPick({v:pivot});
+  check(s.angleEdit.current,before,pivot,-17.5-initial);
+  s.$('resetPivot').onclick();
+  const center=group?s.bounds(before.flatMap(a=>a.q)).mid:[20,10];
+  check(s.angleEdit.current,before,center,-17.5-initial);
+  s.turnInput.valueAsNumber=90;s.turnInput.oninput();
+  s.finishTurn(true);check(s.sketchItems(),before,center,90-initial)
+ }
+ return '指定した角の固定、全頂点と切り口、複数選択、回転中心のリセット、取り消し・やり直し';
+}
+
 function testFillets(source){
  const {state,fields,edit,rotate,check}=dimensionFixture(source);
  // Verify circularity from the samples, not just the radius reported by the editor.
@@ -292,6 +350,7 @@ function testFillets(source){
 
 module.exports={
  '回転後の寸法変更':testRotation,
+ '部分削除した長方形の回転中心':testTrimmedRotation,
  '寸法変更時のフィレット半径の維持':testFillets
 };
 if(require.main===module)require('./regression.cjs').run(module.exports);
