@@ -1,0 +1,43 @@
+name: Publish JKCAD V4.46 beta
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-v4.46-beta.yml'
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'jkawamata/JKCAD' && github.event.before == '5ad51363a22b1154c8543ae1b6abfcc0b61fa16c'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Publish and verify the tested standalone HTML
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: jkawamata/JKCAD
+          TARGET: ffe02413f56eab0f1139d469349ff364cc25b2d6
+          TAG: v4.46-beta
+          EXPECTED: 143fb9d3bb3bed8ba9eb8383636e19389f3ab4f93d17159650b8381fa2c754c2
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/contents/JK_CAD.html?ref=$TARGET" -H "Accept: application/vnd.github.raw+json" > JK_CAD.html
+          echo "$EXPECTED  JK_CAD.html" | sha256sum --check
+          cat > notes.md <<'NOTES'
+          [ブラウザでJKCADを開く](https://jkawamata.github.io/JKCAD/JK_CAD.html)
+          
+          ### V4.38からの主な変更点
+          
+          - **上部のツールバー**　スケッチのON/OFFと、今使えるツールのグループをまとめて画面中央に表示します。使えないツールの分の空白は残りません。
+          - **スケッチの向き**　作図を始めるとき、現在の視点に近い向きで面を正面に向けます。真上から見ている画面が急に180度回転する現象を修正しました。
+          - **引き上げ**　面に描いた長方形の内側、周囲、両方を選べます。斜めに配置した突起の側面やくぼみの内壁も、引き上げた後に再び選んで加工できます。
+          - **フィレット**　斜めに配置した角柱や、丸穴のある突起と台座で、丸められなかった辺を修正しました。先に一部の辺を丸めてから、残りの辺を同じ半径で加工できます。
+          - **穴あけ**　段差のあるボディで、穴と外周が接して肉厚がゼロになる場所を赤く表示します。指定した深さを保ったまま楕円の短径を調整できます。
+          - **新規作成**　確認画面で「新規作成する」を選ぶと、作業中のデータとブラウザ内の自動保存を消去して、白紙から始められます。大切な作品は先にファイルに保存してください。
+          
+          オフラインで使うには、下の `JK_CAD.html` をダウンロードしてブラウザで開いてください。編集を続ける作品は `.jkcad` 形式で保存してください。
+          NOTES
+          gh release create "$TAG" JK_CAD.html --repo "$GH_REPO" --target "$TARGET" --prerelease --title 'JKCAD V4.46 ベータ版' --notes-file notes.md
+          gh release download "$TAG" --repo "$GH_REPO" --pattern JK_CAD.html --dir verify
+          cmp JK_CAD.html verify/JK_CAD.html
