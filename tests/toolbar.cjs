@@ -75,26 +75,33 @@ function testToolbar({file,block}){
 function testToolbarSize({file,block}){
  const props=new Map(),style={setProperty:(k,v)=>props.set(k,v),removeProperty:k=>props.delete(k)};
  const classes=new Set(),bar={style,classList:{add:k=>classes.add(k),remove:k=>classes.delete(k)}};
+ let sparse=false;
  const widths={sketchTools:45,drawing:350,making:330,bodyTools:245};
  const s={anim:false,fitModes(){},fitControlDock(){},document:{body:{style}},
   $:id=>id==='commands'?bar:{getBoundingClientRect(){
    if(id==='mast')return {height:35.25};
-   assert(classes.has('sizing'));return {width:widths[id]}
+   return {width:!classes.has('sizing')&&sparse&&['making','bodyTools'].includes(id)?0:widths[id]}
   }},
   getComputedStyle:()=>({columnGap:'6px'})};
  vm.runInNewContext(block('function sizeCommandGroups()','if(window.ResizeObserver){\n const toolbarObserver'),s,{filename:file});
- for(const width of [786,999,1000,1024,1199,1200,1440,1920]){
+ for(const width of [786,999,1000,1024,1199,1200,1280,1440,1920,2047,2048,2560,3840]){
   const inset=width<1000?154:width<1200?196:206;
   const room=bar.clientWidth=width-2*inset;
-  s.matchMedia=q=>({matches:q.includes('min-width')&&width>=1200});
+  s.matchMedia=q=>({matches:q.includes('min-width')?width>=Number(q.match(/\d+/)[0]):width<=Number(q.match(/\d+/)[0])});
   s.sizeCommandGroups();
   assert(!classes.size,'幅の計測が完了していません');
   // Hidden sections must not reserve the widths measured for scaling.
   assert([...props.keys()].every(k=>k==='--tool-zoom'),width+' px 固定幅が残っています');
   const zoom=Number(props.get('--tool-zoom')??1);
   const needed=widths.sketchTools+widths.drawing+widths.making+(width>=1200?widths.bodyTools:0);
-  assert(zoom>0&&zoom<=1&&needed*zoom+(width>=1200?18:12)<=room);
-  if(width>=1440)assert.equal(zoom,1)
+  const base=Math.min(1,(room-(width>=1200?18:12)-16)/needed);
+  const factor=1.2;
+  assert(zoom>0&&zoom<=factor&&needed*zoom+(width>=1200?18:12)<=room);
+  if(width>=1920)assert.equal(zoom,factor);
+  sparse=true;s.sizeCommandGroups();sparse=false;
+  const expanded=Number(props.get('--tool-zoom'));
+  assert.equal(expanded,width<1000?base:base*factor);
+  assert(expanded*(widths.sketchTools+widths.drawing)+6<=room)
  }
  s.matchMedia=()=>({matches:true});
  for(const bottom of [52,102,152,52]){
@@ -103,7 +110,7 @@ function testToolbarSize({file,block}){
   assert.equal(props.get('--commands-bottom'),bottom+'px');
   assert.equal(props.get('--toolbar-end'),(bottom+36)+'px')
  }
- return 'グループの固定幅なし、画面幅786～1920 pxの縮尺、スマートフォンの折り返し後のロゴと操作欄の位置計算'
+ return 'グループの固定幅なし、画面幅786～3840 pxの縮尺、スマートフォンの折り返し後のロゴと操作欄の位置計算'
 }
 
 module.exports={'上部のツールバー':testToolbar,'上部のグループの幅と折り返し':testToolbarSize};
