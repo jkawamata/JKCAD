@@ -56,7 +56,14 @@ async function testSTL({file,block}){
  assert.equal(s.parseSTL(modified).ranges,undefined);
  const foreign=stl.slice(0);new Uint8Array(foreign,0,80).fill(0);
  assert.equal(s.parseSTL(foreign).ranges,undefined);
- s.stock=both.concat(box(9,30,30,30));s.picked=new Set([7,3]);
+ s.stock=both.concat(box(9,30,30,30));
+ s.bodyShown=f=>f.owner!==9;
+ assert.deepEqual(read(await save('exportSTL','model/stl')),expected);
+ s.bodyShown=f=>f.owner===3;
+ assert.deepEqual(read(await save('exportSTL','model/stl')),[expected[1]]);
+ s.bodyShown=()=>false;s.syncExport();assert($('exportSTL').disabled);
+ s.output=null;s.saveModel('stl');assert.equal(s.output,null);
+ s.bodyShown=()=>true;s.picked=new Set([7,3]);
  s.syncExport();assert($('exportSTL').hidden);assert(!$('exportBodies').hidden);
  s.saveModel('zip',new Set([7,3]));
  const zip=await s.output.arrayBuffer();
