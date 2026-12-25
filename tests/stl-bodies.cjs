@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),vm=require('node:vm');
 
 async function testSTL({file,block}){
  const noop=()=>{},controls={},$=id=>controls[id]??={};
- const s={$,Blob,TextEncoder,TextDecoder,stage:'body',picked:new Set(),pickKind:'body',bodyColors:new Map(),
+ const s={$,bodyShown:()=>true,references:[],Blob,TextEncoder,TextDecoder,stage:'body',picked:new Set(),pickKind:'body',bodyColors:new Map(),
   anim:false,drag:null,faceTilt:null,edgePreview:null,bodyChoice:null,sketch:()=>false,sectionVisible:()=>false,
   document:{createElement:()=>({click:noop,remove:noop}),body:{append:noop}},setTimeout:noop,
   showDrawHint:message=>{s.hint=message},alert:message=>{throw Error(message)},URL:{createObjectURL:blob=>{s.output=blob}}};
@@ -14,7 +14,7 @@ async function testSTL({file,block}){
   block('function checkBevelBoundary(','// At a step,'),block('function carveShell(','function endBodyChoice('),
   block('const zipTable=','function check3MF('),block('function parseSTL(','let displayMode='),
   block('function editableShells(','// Keep reference triangles'),
-  block('function exportScope(','// Slice convex patches'),block('function saveModel(',"$('sectionSVG').onclick"),
+  block('function exportScope(','// Slice convex patches'),block('function chooseStlBodies(',"$('sectionSVG').onclick"),
   'this.plane=frame(Z);this.zipCRC=zipCRC;'
  ].join('\n'),s,{filename:file});
  function box(id,x,y,z){
@@ -57,7 +57,9 @@ async function testSTL({file,block}){
  const foreign=stl.slice(0);new Uint8Array(foreign,0,80).fill(0);
  assert.equal(s.parseSTL(foreign).ranges,undefined);
  s.stock=both.concat(box(9,30,30,30));s.picked=new Set([7,3]);
- const zip=await save('exportBodies','application/zip');
+ s.syncExport();assert($('exportSTL').hidden);assert(!$('exportBodies').hidden);
+ s.saveModel('zip',new Set([7,3]));
+ const zip=await s.output.arrayBuffer();
  const dv=new DataView(zip),end=zip.byteLength-22;
  assert.equal(dv.getUint32(end,true),0x06054b50);assert.equal(dv.getUint16(end+10,true),2);
  let central=dv.getUint32(end+16,true);
@@ -74,7 +76,7 @@ async function testSTL({file,block}){
  }
  assert.equal(central,end);
  s.picked.delete(3);assert.deepEqual(read(await save('exportSTL','model/stl')),[expected[0]]);
- assert($('exportBodies').hidden);
+ assert(!$('exportBodies').hidden);
  assert.equal($('exportScope').textContent,'選択中（1ボディ）');
  // If all boundaries do not fit, never publish a partial / truncated table.
  s.picked.clear();s.stock=Array.from({length:36},(_,i)=>box(i+1,1,1,1)).flat();

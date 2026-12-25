@@ -1,8 +1,10 @@
 # JKCAD｜情報・技術科のための3D CAD
 
-**V4.46（ベータ版）**
+**V4.64（ベータ版）**
 
-[**ブラウザでJKCADを起動**](https://jkawamata.github.io/JKCAD/)　｜　[オフライン用HTMLをダウンロード](https://github.com/jkawamata/JKCAD/releases/download/v4.46-beta/JK_CAD.html)
+[**ブラウザでJKCADを起動**](https://jkawamata.github.io/JKCAD/)　｜　[オフライン用HTMLをダウンロード](https://github.com/jkawamata/JKCAD/releases/download/v4.64-beta/JK_CAD.html)
+
+[サムネイル付きの9作品を一括ダウンロード（ZIP）](https://github.com/jkawamata/JKCAD/releases/download/v4.64-beta/JKCAD_samples_V4.64.zip)　｜　[作品を個別に見る](./ベータ公開データ/)
 
 [操作マニュアルを読む（V3.66）](https://jkawamata.github.io/JKCAD/docs/JKCAD_Manual_V3.66.html)　｜　[印刷用PDF（A4・22ページ）](./docs/JKCAD_Manual_V3.66.pdf)
 
@@ -19,7 +21,7 @@ JKCADは、情報・技術科の授業での活用を想定して開発された
 
 オンラインで試すには、[JKCADを起動](https://jkawamata.github.io/JKCAD/) してください。オフラインで使う場合は次の手順で本体を保存します。
 
-1. [JK_CAD.html](https://github.com/jkawamata/JKCAD/releases/download/v4.46-beta/JK_CAD.html) をダウンロードします。
+1. [JK_CAD.html](https://github.com/jkawamata/JKCAD/releases/download/v4.64-beta/JK_CAD.html) をダウンロードします。
 2. 保存した `JK_CAD.html` を、WebGL 2に対応したブラウザで開きます。
 3. 画面左上のJKCADアイコンをクリックすると、操作の説明や「外部通信・ライセンス」を確認できます。
 
@@ -35,6 +37,13 @@ JKCADは、情報・技術科の授業での活用を想定して開発された
 4. フォルダアイコンから「名前を付けて保存」を選び、作品を `.jkcad` 形式で保存します。
 
 **授業での問い**　引き上げ量を10 mmに変えると、正面・上・横から見た図のうち、どの図が変わるでしょうか。予想してから、4画面表示で確かめてみましょう。
+
+## V4.64の主な変更点
+
+- **作品一覧**　ZIPを展開し、フォルダメニューの「作品一覧」で「ベータ公開データ」フォルダを選択するか、一覧にドロップしてください。等角投影のサムネイルをクリックすると作品を開けます。作業中の視点はそのまま保存されます。
+- **ボディ一覧**　ボディの表示・非表示、選択、名前変更、グループの確認ができます。
+- **出力**　「ボディ別にSTL出力（ZIP）」で対象を選べます。「A4 PDF・印刷」では用紙の向きや作品名を設定できます。
+- **保存**　手動で保存するファイルに、直近40件までのUndo履歴を残します。
 
 ## V4.46の主な変更点（V4.38から）
 
@@ -109,7 +118,7 @@ JKCADは、情報・技術科の授業での活用を想定して開発された
 
 **旧版で保存した作品**もそのまま開いて編集できます。上書きすると圧縮形式に変わります。元のファイルを残す場合は「名前を付けて保存」を選んでください。
 
-- 作業中は最大80件まで元に戻せます。ファイルに残すのは直近10件です。保存しても作業中の履歴は減りません。
+- 作業中は最大80件まで元に戻せます。ファイルに残すのは直近40件です。保存しても作業中の履歴は減りません。
 - ブラウザが標準のgzip圧縮・展開機能に対応していない場合は非圧縮で保存します。圧縮ファイルを開くには展開機能が必要です。
 
 ### 自動保存と復旧
