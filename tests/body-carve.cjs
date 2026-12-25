@@ -78,7 +78,7 @@ function testCarve({file,block}){
 // The UI controls and mesh upload are in-memory stand-ins for the browser.
 function testChoices(cad,file,block,plate,tool,other,checkShell){
  const controls={},noop=()=>{};
- const $=id=>controls[id]??={replaceChildren:noop,add:noop,getAttribute:()=>id,setAttribute:noop,classList:{toggle:noop}};
+ const $=id=>controls[id]??={replaceChildren:noop,add:noop,getAttribute:()=>id==="carve"?"くり抜き":id,setAttribute:noop,classList:{toggle:noop}};
  const original=[...tool,...other,...plate];
  const uploads=[];
  const owners=(parts=cad.mesh.parts)=>[...new Set(parts.map(p=>p.face.owner))].sort((a,b)=>a-b);
@@ -87,7 +87,7 @@ function testChoices(cad,file,block,plate,tool,other,checkShell){
  warning.showModal=()=>{warning.open=true};
  Object.assign(cad,{$,window:{addEventListener:noop},Option:class{},picked:new Set(),stock:original,mesh:{parts:original},
   pickKind:'face',pickModes:new Set(['face','body']),stage:'body',renderer:noop,p:[],history:[],references:[],bodyPoses:new Map([[3,{}]]),
-  bodyColors:new Map([[7,'#008888']]),bodyFinishes:new Map(),finishOptions:new Map(),joinedIds:new Set(),nextPart:22,
+  bodyInfo:new Map(),bodyColors:new Map([[7,'#008888']]),bodyFinishes:new Map(),finishOptions:new Map(),joinedIds:new Set(),nextPart:22,
   rotationOpen:()=>false,sketch:()=>false,draw:()=>cad.syncBodyChoice(),tell:noop,syncPickModes:noop,closeBodyMenu:noop,
   requestAnimationFrame:fn=>fn(),showDrawHint:message=>{cad.hint=message},
   resetPopup:noop,modelFit:noop,viewSnapshot:()=>({}),scheduleRecovery:noop,setLiftAngles:noop,resetPullCheck:noop,
@@ -111,7 +111,7 @@ function testChoices(cad,file,block,plate,tool,other,checkShell){
  const click=(id,detail=1)=>{assert(!$(id).disabled,'使用できないボタン '+id);$(id).onclick({detail})};
  const choose=(id,value)=>{$(id).value=String(value);$(id).onchange()};
  const apply=()=>{
-  assert.equal($('choiceApply').textContent,'確定 ↵','くり抜きはプレビューを挟まずに確定します。');
+  assert.equal($('choiceApply').textContent,'くり抜きを確定','くり抜きはプレビューを挟まずに確定します。');
   click('choiceApply')
  };
  click('carve');assert($('choiceApply').disabled);
