@@ -6,7 +6,7 @@
 
 [サムネイル付きの11作品を一括ダウンロード（ZIP）](https://github.com/jkawamata/JKCAD/releases/download/v4.87-beta/JKCAD_samples_V4.87.zip)　｜　[作品を個別に見る](./ベータ公開データ/)
 
-[操作マニュアルを読む（V4.70）](https://jkawamata.github.io/JKCAD/docs/JKCAD_Manual_V4.70.html)　｜　[印刷用PDF（A4・28ページ）](./docs/JKCAD_Manual_V4.70.pdf)
+[操作ガイドを読む（V4.87・作例11点）](https://jkawamata.github.io/JKCAD/docs/JKCAD_Manual_V4.87.html)　｜　[印刷用PDF（A4・29ページ）](./docs/JKCAD_Manual_V4.87.pdf)
 
 JKCADは、情報・技術科の授業での活用を想定して開発された無料で使える3D CADです。ブラウザ上で平面に図形を描き、立体を設計できます。
 
@@ -15,7 +15,7 @@ JKCADは、情報・技術科の授業での活用を想定して開発された
 > [!IMPORTANT]
 > 現在はベータ版です。授業で使う前に、実際に使う端末で作図・保存・再読み込みをお試しください。自動保存はこのブラウザ内の最新1件のみです。大切な作品は別途 .jkcad 形式で保存してください。
 
-![JKCADの作図画面。L字形のスケッチを20 mm引き上げた立体](docs/JKCAD-example.png)
+![JKCAD V4.87の作図画面。厚さ20 mmのL字部品に直径12 mmの貫通穴をあけた例](docs/JKCAD-example.png)
 
 ## はじめ方
 
