@@ -4,9 +4,9 @@
 
 [**ブラウザでJKCADを起動**](https://jkawamata.github.io/JKCAD/)　｜　[オフライン用HTMLをダウンロード](https://github.com/jkawamata/JKCAD/releases/download/v4.87-beta/JK_CAD.html)
 
-[サムネイル付きの11作品を一括ダウンロード（ZIP）](https://github.com/jkawamata/JKCAD/releases/download/v4.87-beta/JKCAD_samples_V4.87.zip)　｜　[作品を個別に見る](./ベータ公開データ/)
+[サムネイル付きの9作品を一括ダウンロード（ZIP）](https://github.com/jkawamata/JKCAD/releases/download/v4.87-beta/JKCAD_samples_V4.87.zip)　｜　[作品を個別に見る](./ベータ公開データ/)
 
-[操作ガイドを読む（V4.87・作例11点）](https://jkawamata.github.io/JKCAD/docs/JKCAD_Manual_V4.87.html)　｜　[印刷用PDF（A4・29ページ）](./docs/JKCAD_Manual_V4.87.pdf)
+[操作ガイドを読む（V4.87・作例9点）](https://jkawamata.github.io/JKCAD/docs/JKCAD_Manual_V4.87.html)　｜　[印刷用PDF（A4・29ページ）](./docs/JKCAD_Manual_V4.87.pdf)
 
 JKCADは、情報・技術科の授業での活用を想定して開発された無料で使える3D CADです。ブラウザ上で平面に図形を描き、立体を設計できます。
 
