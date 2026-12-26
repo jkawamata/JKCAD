@@ -4,7 +4,7 @@
 
 [**ブラウザでJKCADを起動**](https://jkawamata.github.io/JKCAD/)　｜　[オフライン用HTMLをダウンロード](https://github.com/jkawamata/JKCAD/releases/download/v4.87-beta/JK_CAD.html)
 
-[サムネイル付きの9作品を一括ダウンロード（ZIP）](https://github.com/jkawamata/JKCAD/releases/download/v4.87-beta/JKCAD_samples_V4.87.zip)　｜　[作品を個別に見る](./ベータ公開データ/)
+[サムネイル付きの11作品を一括ダウンロード（ZIP）](https://github.com/jkawamata/JKCAD/releases/download/v4.87-beta/JKCAD_samples_V4.87.zip)　｜　[作品を個別に見る](./ベータ公開データ/)
 
 [操作マニュアルを読む（V4.70）](https://jkawamata.github.io/JKCAD/docs/JKCAD_Manual_V4.70.html)　｜　[印刷用PDF（A4・28ページ）](./docs/JKCAD_Manual_V4.70.pdf)
 
