@@ -10,7 +10,7 @@ function testBossFillet({file,block}){
   block('function contoursCrossSelf(q)','let loft=null;'),block('function contoursCross(a,b)','// Each bounded cell'),
   block('function regionEdges(q)','\n'),block('function* planarTiles(','function letterSolid('),
   block('function faceRims(','// Anchor the chamfer'),block('function partialEdges(','function bevelSelection('),
-  block('function extractFeatures(','// Cache the projected'),block('function unionShell(','function separationSource('),
+  block('function extractFeatures(','// Cache the projected'),block('function unionShell(','// Only two incident patches'),
   block('const extensions=new WeakMap();','// A loft can subdivide'),
   'const plane=frame(Z),joinSources=new WeakMap(),draftKey=()=>null;',
   'Object.assign(this,{plane,extensions,add,sub,mul,unit,vec,dp,len,zero,eps});'

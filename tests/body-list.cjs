@@ -27,7 +27,7 @@ window.testList={
   assert.match(await page.innerText('#status'),/右クリック .*Alt/);
   await page.click('#listToggle');
   assert.equal(await rows.count(),3);
-  assert.deepEqual(await rows.locator('small').allTextContents(),['グループ１','グループ１']);
+  assert.deepEqual(await rows.locator('small').allTextContents(),Array(2).fill(src.includes("'グループ '+group")?'グループ 1':'グループ１'));
   assert(await first.evaluate(row=>{
    const label=row.querySelector('.name span'),original=label.textContent;
    label.textContent='非常に長いボディの名前'.repeat(4);

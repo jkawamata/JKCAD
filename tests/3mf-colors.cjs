@@ -29,6 +29,7 @@ async function test3MF({file,block}){
   bodyColors:new Map(),collisionOn:false,stock:[],setTimeout:noop,alert:message=>{throw Error(message)},
   document:{createElement:()=>({click:noop,remove:noop}),body:{append:noop}},
   URL:{createObjectURL:blob=>{s.output=blob}}};
+ Object.assign(s,{projectName:'',exportName:''});
  vm.runInNewContext([
   block('const add=(a,b)=>','// Partition convex'),block('function cross([x,y]','\n'),
   block('const zipTable=','let displayMode='),block('function editableShells(','// Keep reference triangles'),

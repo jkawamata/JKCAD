@@ -25,7 +25,7 @@ function dimensionFixture({file,block}){
   camera:()=>[0,0,1],current:()=>({n:[0,0,1]})};
  for(const key of `
   bodyChoice faceOperation loft anim drag movePanel sketchGauge sketchBoxPick angleEdit measuring
-  finishOptions bodyFinishes bodyColors makeSeparate liftAngles roundMethod sectionSketch preparedProfiles
+  finishOptions bodyFinishes bodyColors bodyInfo makeSeparate liftAngles roundMethod sectionSketch preparedProfiles
   drafts chainStart bodyBundles liveBundle bodyPoses letters revolution fourRef face pose returnView
   sketchView solid fitCenter diameter preview h depth limitDepth manualDepth zoom base activePane savedPanel
  `.trim().split(/\s+/))state[key]=null;

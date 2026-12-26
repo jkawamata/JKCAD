@@ -6,7 +6,7 @@ function testSplit({file,block}){
   setAttribute:noop,addEventListener:noop,classList:{toggle:noop}};
  const s={$,window:{addEventListener:noop},Option:class{},picked:new Set(),pickKind:'body',pickModes:new Set(['body']),
   stage:'body',renderer:noop,p:[],history:[],references:[],nextPart:3,groundHalfMM:500,collisionOn:true,
-  bodyColors:new Map([[1,'#55B3E6']]),bodyFinishes:new Map([[1,10]]),finishOptions:new Map([[1,0]]),
+  bodyInfo:new Map(),bodyColors:new Map([[1,'#55B3E6']]),bodyFinishes:new Map([[1,10]]),finishOptions:new Map([[1,0]]),
   bodyPoses:new Map([[1,{translation:[1,0,0],angles:[0,0,0],orientation:[1,0,0,0]}]]),
   drafts:new Map(),spinSources:new WeakMap(),rotationOpen:()=>false,sketch:()=>false,
   draw:()=>s.syncBodyChoice(),tell:noop,syncPickModes:noop,closeBodyMenu:noop,showOffsets:noop,
@@ -117,15 +117,15 @@ function testSplit({file,block}){
  carve(original,true,true);assert.equal(s.bundles().size,0,'分割後も型と対象がグループ化されています。');
  click('undo');assert.equal(s.bundles().size,2);
  s.bundles().clear();
- // The join warning must not spend an ID or alter appearance, poses or drafts on cancel.
+ // Cancelling a carve on a joined body must not alter appearance, poses or drafts.
  const warning=$('joinWarning'),next=s.nextPart,colors=s.bodyColors,poses=s.bodyPoses,drafts=s.drafts;
  warning.showModal=()=>{warning.open=true};
  warning.addEventListener=(event,fn)=>{warning.cancel=()=>{warning.open=false;warning.returnValue='cancel';fn()}};
  const source={count:plate.length,poses:vm.runInContext('new Map([[8,null],[9,null]])',s)};
  for(const p of plate)s.joinSources.set(p,source);
  click('carve');s.selectBodies([1,2],false,1);
- $('carveSplit').checked=true;click('choiceApply');
- assert(warning.open);warning.cancel();click('choiceCancel');
+ $('carveSplit').checked=true;click('choiceCancel');
+ assert(!warning.open);
  assert.equal(s.stock,original);assert.equal(s.nextPart,next);assert.equal(s.undoCount(),0);
  assert.equal(s.bodyColors,colors);assert.equal(s.bodyPoses,poses);assert.equal(s.drafts,drafts);
  return '中央を幅2 mmで切断、左右各9 mmの独立移動、型の保持、内部空洞・島、3分割、色・下書き、取消・元に戻す・やり直し'

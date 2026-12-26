@@ -170,17 +170,15 @@ function testChoices(cad,file,block,plate,tool,other,checkShell){
  assert(other.every(p=>cad.stock.includes(p)));
  click('undo');assert.equal(cad.stock,original);assert(cad.bodyPoses.has(3));assert.equal(cad.bundles().size,2);
  click('redo');assert.deepEqual(owners(),[7,21]);
- // An unmodified join can be undone. A carve requires a warning first.
+ // Undo restores the original bodies. Machining no longer prompts about separation.
  click('undo');cad.bundles().clear();
  cad.selectBodies([7,21],false,1);click('combine');assert.deepEqual(owners(),[3,22]);
- cad.selectBodies([22],false,1);click('separate');assert.deepEqual(owners(),[3,7,21]);
- click('undo');assert.deepEqual(owners(),[3,22]);
+ assert.equal($('separate').onclick,undefined);click('undo');assert.deepEqual(owners(),[3,7,21]);
+ click('redo');assert.deepEqual(owners(),[3,22]);
  const joined=cad.stock;
  uploads.length=0;
  click('carve');cad.selectBodies([22,3],false,1);apply();
- assert(warning.open);assert.equal(cad.stock,joined);assert.deepEqual(uploads,[]);
- warning.closeWith('cancel');assert.equal(cad.stock,joined);
- apply();assert(warning.open);warning.closeWith('apply');
+ assert(!warning.open);
  assert.deepEqual(owners(),[22]);click('undo');assert.equal(cad.stock,joined);
  // Cancelling before asynchronous processing runs must not replace the mesh.
  let pending;

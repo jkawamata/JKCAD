@@ -5,8 +5,9 @@ async function testSTL({file,block}){
  const noop=()=>{},controls={},$=id=>controls[id]??={};
  const s={$,bodyShown:()=>true,references:[],Blob,TextEncoder,TextDecoder,stage:'body',picked:new Set(),pickKind:'body',bodyColors:new Map(),
   anim:false,drag:null,faceTilt:null,edgePreview:null,bodyChoice:null,sketch:()=>false,sectionVisible:()=>false,
-  document:{createElement:()=>({click:noop,remove:noop}),body:{append:noop}},setTimeout:noop,
+  document:{createElement:()=>({click(){s.filename=this.download},remove:noop}),body:{append:noop}},setTimeout:noop,
   showDrawHint:message=>{s.hint=message},alert:message=>{throw Error(message)},URL:{createObjectURL:blob=>{s.output=blob}}};
+ Object.assign(s,{projectName:'',exportName:''});
  vm.runInNewContext([
   block('const add=(a,b)=>','// Per-owner overrides'),block('function cross([x,y]','\n'),
   block('function enters(p,node)','// The sketch stays fixed'),
@@ -66,6 +67,8 @@ async function testSTL({file,block}){
  s.bodyShown=()=>true;s.picked=new Set([7,3]);
  s.syncExport();assert($('exportSTL').hidden);assert(!$('exportBodies').hidden);
  s.saveModel('zip',new Set([7,3]));
+ const stem=s.filename.slice(0,-4);
+ if(s.suggestedFileStem)assert.match(s.filename,/^\d{4}_\d{2}_\d{2}_\d{4}_[A-Z]{4}\.zip$/);
  const zip=await s.output.arrayBuffer();
  const dv=new DataView(zip),end=zip.byteLength-22;
  assert.equal(dv.getUint32(end,true),0x06054b50);assert.equal(dv.getUint16(end+10,true),2);
@@ -75,7 +78,7 @@ async function testSTL({file,block}){
   const pos=dv.getUint32(central+42,true),len=dv.getUint16(central+28,true);
   assert.equal(dv.getUint32(pos,true),0x04034b50);assert.equal(dv.getUint16(pos+8,true),0);
   const name=new TextDecoder().decode(new Uint8Array(zip,pos+30,len));
-  assert.equal(name,'JK_CAD_Body_'+id+'.stl');
+  assert.equal(name,(s.suggestedFileStem?stem:'JK_CAD')+'_Body_'+id+'.stl');
   const start=pos+30+len,bytes=zip.slice(start,start+dv.getUint32(pos+18,true));
   assert.equal(s.zipCRC(new Uint8Array(bytes)),dv.getUint32(central+16,true));
   assert.deepEqual(read(bytes),[expected[i]]);

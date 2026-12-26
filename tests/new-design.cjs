@@ -45,7 +45,7 @@ async function testNewDesign({file,block}){
   const db=database();
   const s={document,TextEncoder,TextDecoder,URL,Blob,performance,structuredClone,
    addEventListener:noop,removeEventListener:noop,setTimeout:noop,setInterval:noop,clearTimeout:noop,
-   requestAnimationFrame:noop,cancelAnimationFrame:noop,ResizeObserver:class{observe(){}},Option:class{},
+   requestAnimationFrame:noop,cancelAnimationFrame:noop,MutationObserver:class{observe(){}},ResizeObserver:class{observe(){}},Option:class{},
    innerWidth:1000,innerHeight:800,devicePixelRatio:1,navigator:{userAgent:''},
    getComputedStyle:()=>({getPropertyValue:()=>''}),matchMedia:()=>({matches:false}),
    confirm:()=>false,showCadWarning:noop,IDBKeyRange:{lowerBound:noop},

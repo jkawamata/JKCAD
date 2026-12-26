@@ -1,10 +1,10 @@
 # JKCAD｜情報・技術科のための3D CAD
 
-**V4.73（ベータ版）**
+**V4.87（ベータ版）**
 
-[**ブラウザでJKCADを起動**](https://jkawamata.github.io/JKCAD/)　｜　[オフライン用HTMLをダウンロード](https://github.com/jkawamata/JKCAD/releases/download/v4.73-beta/JK_CAD.html)
+[**ブラウザでJKCADを起動**](https://jkawamata.github.io/JKCAD/)　｜　[オフライン用HTMLをダウンロード](https://github.com/jkawamata/JKCAD/releases/download/v4.87-beta/JK_CAD.html)
 
-[サムネイル付きの9作品を一括ダウンロード（ZIP）](https://github.com/jkawamata/JKCAD/releases/download/v4.73-beta/JKCAD_samples_V4.73.zip)　｜　[作品を個別に見る](./ベータ公開データ/)
+[サムネイル付きの9作品を一括ダウンロード（ZIP）](https://github.com/jkawamata/JKCAD/releases/download/v4.87-beta/JKCAD_samples_V4.87.zip)　｜　[作品を個別に見る](./ベータ公開データ/)
 
 [操作マニュアルを読む（V4.70）](https://jkawamata.github.io/JKCAD/docs/JKCAD_Manual_V4.70.html)　｜　[印刷用PDF（A4・28ページ）](./docs/JKCAD_Manual_V4.70.pdf)
 
@@ -21,7 +21,7 @@ JKCADは、情報・技術科の授業での活用を想定して開発された
 
 オンラインで試すには、[JKCADを起動](https://jkawamata.github.io/JKCAD/) してください。オフラインで使う場合は次の手順で本体を保存します。
 
-1. [JK_CAD.html](https://github.com/jkawamata/JKCAD/releases/download/v4.73-beta/JK_CAD.html) をダウンロードします。
+1. [JK_CAD.html](https://github.com/jkawamata/JKCAD/releases/download/v4.87-beta/JK_CAD.html) をダウンロードします。
 2. 保存した `JK_CAD.html` を、WebGL 2に対応したブラウザで開きます。
 3. 画面左上のJKCADアイコンをクリックすると、操作の説明や「外部通信・ライセンス」を確認できます。
 
@@ -37,6 +37,12 @@ JKCADは、情報・技術科の授業での活用を想定して開発された
 4. フォルダアイコンから「名前を付けて保存」を選び、作品を `.jkcad` 形式で保存します。
 
 **授業での問い**　引き上げ量を10 mmに変えると、正面・上・横から見た図のうち、どの図が変わるでしょうか。予想してから、4画面表示で確かめてみましょう。
+
+## V4.87の主な変更点（V4.74以降）
+
+- 自由曲線の端点同士をつなぐと、一本の曲線として滑らかにつながります。直線や連続直線を挟むと、両端の曲線の向きを自動補正しません。
+- 引き上げと穴あけ切断を別々のボタンに分けました。底面から外側への引き上げや、スケッチ面から離れたボディの切断ができます。
+- 保存とエクスポートの初期ファイル名に日時と英字4文字を使い、XYZ座標の下に方眼の間隔を常時表示します。
 
 ## V4.73の主な変更点（V4.72を含む）
 

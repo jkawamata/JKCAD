@@ -16,7 +16,7 @@ function testSectionStart({file,block}){
   block('function waiting()','// Filters may coexist.'),
   block('function sketchCamera(', 'let editing=null,original=null;'),
   block('function beginFaceSketch(', '// Match a full face'),
-  block('function pickSurface(', 'function leaveSketch('),
+  block('function groundClickAllowed(', 'function leaveSketch('),
   block("$('sectionSketch').onclick=",'\n'),
   'function save(f,item){drafts.set(draftKey(f),{items:[item]})}'
  ].join('\n');
@@ -73,11 +73,11 @@ function testSectionStart({file,block}){
  const ground=fixture();ground.pickSurface(10,10);assert.equal(ground.current(),ground.plane);
  const s=fixture(),item={mode:'rect',q:[[1,2],[4,2],[4,5],[1,5]]};
  s.save(s.plane,{mode:'circle'});s.syncCommands(false);s.syncPlaneStatus();
- assert.match(s.sketchButton.title,/開始.*追加平面/);
+ assert.match(s.sketchButton.dataset.hint,/開始.*追加平面/);
  assert.equal(s.$('planeStatus').dataset.plane,'section');
  assert.match(s.$('planeOrigin').textContent,/Z 12 mm/);
  s.save(s.sectionFrame,item);s.syncCommands(false);s.drawDraft();
- assert.match(s.sketchButton.title,/再開.*追加平面/);
+ assert.match(s.sketchButton.dataset.hint,/再開.*追加平面/);
  assert.equal(s.trace[0][1],12);
  s.sketchButton.onclick();assert.equal(s.others[0],item);
  const bad=fixture();bad.$('sectionSketch').disabled=true;bad.syncCommands(false);

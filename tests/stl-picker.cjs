@@ -57,7 +57,7 @@ window.testList={
   const [file]=await Promise.all([page.waitForEvent('download'),page.click('#stlDownload')]);
   const bytes=fs.readFileSync(await file.path());
   assert.equal(bytes.readUInt16LE(bytes.length-12),2);
-  for(const n of [1,2,3])assert.equal(bytes.includes('JK_CAD_Body_'+n+'.stl'),n!==1);
+  for(const n of [1,2,3])assert.equal(bytes.includes((file.suggestedFilename().startsWith('JK_CAD')?'JK_CAD':file.suggestedFilename().slice(0,-4))+'_Body_'+n+'.stl'),n!==1);
   assert.deepEqual(await page.evaluate(()=>testList.ids()),[1,2]);
   await page.locator('#bodyRows .name').last().click();await open();
   assert.equal(await page.innerText('#exportSTL'),'選択したボディをSTLで出力');

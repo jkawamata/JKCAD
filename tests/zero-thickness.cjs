@@ -5,7 +5,7 @@ const profileFixture=require('./profile-fixture.cjs');
 function testCutBoundary(source){
  const {file,block}=source,create=profileFixture(source);
  const code=[
-  block('function carveShell(','function endBodyChoice('),
+  block('function surfaceGroups(','function endBodyChoice('),
   block('function validDepth(',"$('height').onfocus"),
   block('function processDepth(',"$('height').oninput"),
   block("$('through').onchange=",'function project(v)'),
@@ -36,6 +36,33 @@ function testCutBoundary(source){
   return parts
  }
  const plate=solid(1,[[-10,-10],[10,-10],[10,10],[-10,10]],0,10);
+ // Rejoin partial opposing walls; a real line-only contact must still fail.
+ if(s.cleanJoinedShell){
+  const adjacent=solid(1,[[10,-4],[15,-4],[15,4],[10,4]],0,10);
+  const old=plate.concat(adjacent),before=JSON.stringify(old);
+  const repaired=s.cleanJoinedShell(old);
+  s.checkCutBoundary(repaired);
+  assert.equal(JSON.stringify(old),before);
+  const tool=solid(2,[[8,-2],[12,-2],[12,2],[8,2]],-1,11);
+  const cut=s.carveShell(old.concat(tool),1,2);
+  s.checkCutBoundary(cut);
+  roundTrip(s,cut);
+  const tangent=solid(1,[[10,10],[15,10],[15,15],[10,15]],0,10);
+  assert.throws(()=>s.cleanJoinedShell(plate.concat(tangent)),error);
+  assert.throws(()=>s.cleanJoinedShell(old.slice(1)));
+ }
+ // An existing four-face edge outside the tool must not block a separate notch.
+ if(source.block('function checkCutBoundary(','function insideReturns(').includes('function inherited(')){
+  const old=plate.concat(solid(1,[[10,10],[15,10],[15,15],[10,15]],0,10));
+  const remote=[{mid:[-9,5,0],size:[4,12,4]}];
+  const notch=solid(2,[[-11,-2],[-7,-2],[-7,2],[-11,2]],-1,11);
+  const changed=s.subtract(old,notch);
+  assert.throws(()=>s.checkCutBoundary(changed),error);
+  s.checkCutBoundary(changed,undefined,old,remote);
+  assert.throws(()=>s.checkCutBoundary(changed,undefined,old,[{mid:[10,5,-10],size:[2,10,2]}]),error);
+  assert.throws(()=>s.checkCutBoundary(changed.slice(1),undefined,old,remote));
+ }
+
  function cylinder(x,y,low){
   return solid(2,s.outline([[x,y],[x+5,y]],'circle',0),low,20,true)
  }

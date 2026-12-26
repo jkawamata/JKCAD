@@ -29,7 +29,7 @@ function testHistoryRender({file,block}){
   }`,
   `const spinSources=new WeakMap(),joinSources=new WeakMap(),extensions=new WeakMap(),
    openingCaps=new WeakSet(),terminalCaps=new WeakSet(),identityPose=[1,0,0,0];
-   let bodyColors=new Map(),bodyFinishes=new Map(),finishOptions=new Map(),bodyBundles=new Map(),
+   let bodyInfo=new Map(),bodyColors=new Map(),bodyFinishes=new Map(),finishOptions=new Map(),bodyBundles=new Map(),
     bodyPoses=new Map(),drafts=new Map(),sectionFrame={},fitCenter=zero,offset=zero;
    function seed(){
     const box=prism(plane,[[-20,-10],[20,-10],[20,10],[-20,10]],0,5);

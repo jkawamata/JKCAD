@@ -5,7 +5,7 @@ function testToolbar({file,block}){
  const controls={},$=id=>controls[id]??={
   id,hidden:false,dataset:{},classList:{toggle(){}},setAttribute(k,v){this[k]=v}
  };
- const s={$,bodyChoice:null,stage:'ground',mode:'rect',p:[],others:[],picked:new Set(),pickKind:'face',
+ const s={$,stock:[],bodyChoice:null,stage:'ground',mode:'rect',p:[],others:[],picked:new Set(),pickKind:'face',
   sketchButton:$('topSketch'),boxTool:$('sketchBox'),sketchLabel:{},shapeMenu:{hidden:true},
   regularBox:{},brushWidth:0,shapeFamilies:{},plane:{},sectionFrame:null,sectionVisible:()=>false,
   face:null,faceOperation:null,sectionSketch:null,faceTilt:null,angleEdit:null,sweepSession:null,
@@ -46,11 +46,11 @@ function testToolbar({file,block}){
  show({stage:'pull'});
  assert.equal($('raise')['aria-pressed'],'true');
  assert.ok($('raise').disabled&&$('raise').hidden);
- const body=['combine','carve','separate','group','ungroup'];
+ const body=['combine','carve','group','ungroup'];
  assert.deepEqual(show({stage:'body',p:[]}),['topSketch',...body]);
  s.picked.add({});
  const face=show();
- assert.equal(face.length,21);
+ assert.equal(face.length,20);
  assert.ok(face.includes('bore')&&face.includes('raise'));
  // Measurement clears the face selection before the next redraw.
  s.picked.clear();

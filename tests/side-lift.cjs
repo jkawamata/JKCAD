@@ -12,7 +12,7 @@ function testSideLift(source){
   block('function project(v)','function point(e)'),
   block('function faceAt(x,y)','function drawFour('),
   block('function pickTarget(','function featureAt('),
-  block('function pickSurface(','// Drafts live'),
+  block('function groundClickAllowed(','// Drafts live'),
   'function volume(){let sum=0;for(const {v} of stock)for(let i=2;i<v.length;i++)sum+=dp(v[0],vec(v[i-1],v[i]))/6;return sum}'
  ].join('\n');
  // At 40° and 53° a click can lie precisely on the shared diagonal of two patches.
@@ -20,7 +20,7 @@ function testSideLift(source){
   const label=(pocket?'くぼみ':'突起')+' '+angle+'°　';
   const s=create({centers:[]});
   Object.assign(s,{picked:new Set(),pickKind:'face',pickModes:new Set(['face']),measuring:false,
-   sectionVisible:()=>false,groundAt:()=>false,recordUndo:state=>s.undoList.push(state),
+   bodyShown:()=>true,sectionVisible:()=>false,groundAt:()=>false,recordUndo:state=>s.undoList.push(state),
    turn:null,roll:0,offset:[0,0,0],panX:0,screenPanY:()=>0,w:1200,t:900,s:16,activePane:null});
   vm.runInContext(code,s,{filename:file});
   const near=(a,b,where)=>assert(Math.abs(a-b)<1e-5,label+where+'　期待値 '+b+'、実測値 '+a);

@@ -21,7 +21,7 @@ function testRotatedDrafts(source){
   block('function beginRotationDrag(','function quarterTurnButton('),
   block('let projectExtras={};','const projectTitle='),
   // Construct maps and objects in the CAD context, as required by the project encoder.
-  'bodyBundles=new Map();bodyColors=new Map();bodyFinishes=new Map();finishOptions=new Map();',
+  'bodyInfo=new Map();bodyBundles=new Map();bodyColors=new Map();bodyFinishes=new Map();finishOptions=new Map();',
   'Object.assign(this,{X,Y,Z});',
   'function draftCount(){return drafts.size}'
  ].join('\n');
