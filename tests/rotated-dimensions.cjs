@@ -19,7 +19,7 @@ function dimensionFixture({file,block}){
  }
  const state={$,draw:noop,tell(text){state.message=text},scheduleRecovery:noop,stage:'sketch',
   refreshMesh:noop,setLiftAngles:noop,resetPullCheck:noop,viewSnapshot:()=>({}),
-  turnInput:$('turn'),turnBox:{classList:{remove:noop},close:noop},showDialAngle:noop,stopDial:noop,
+  focusTurnControl:noop,turnInput:$('turn'),turnBox:{classList:{remove:noop},close:noop},showDialAngle:noop,stopDial:noop,
   sketchAngle:0,others:[],history:[],references:[],stock:[],w:1440,t:900,s:4,c:$('view'),
   g:{save:noop,restore:noop},path:noop,rotateLetters:{hidden:true},
   camera:()=>[0,0,1],current:()=>({n:[0,0,1]})};

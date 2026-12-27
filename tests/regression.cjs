@@ -74,6 +74,7 @@ if(require.main===module)run({
  ...require('./side-lift.cjs'),
  ...require('./boss-fillet.cjs'),
  ...require('./bored-boss-fillet.cjs'),
+ ...require('./adjacent-fillet.cjs'),
  ...require('./body-carve.cjs'),
  ...require('./carve-split.cjs'),
  ...require('./zero-thickness.cjs'),
