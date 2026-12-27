@@ -9,12 +9,22 @@ const {chromium}=require('playwright'),fs=require('fs'),assert=require('node:ass
   const client=await p.context().newCDPSession(p);
   const send=(type,x,y)=>client.send('Input.dispatchTouchEvent',{type:'touch'+type,touchPoints:type==='End'?[]:[{x,y}]});
   const click=id=>touch?p.tap('#'+id):p.click('#'+id),read=()=>p.evaluate(()=>probe()),wait=()=>p.waitForFunction(()=>probe().ready);
+  async function checkNoHints(){
+   for(const tool of ['fillet','bevel']){
+    await click(tool);await p.waitForSelector('#featureRange');
+    assert(!await p.locator('#finishHint').isVisible());
+    await click('dismiss');await p.waitForSelector('#feature',{state:'hidden'});await wait();
+   }
+  }
   for(const solid of [false,true]){
    await p.goto('about:blank');await p.setContent(src);await click('rect');await wait();
    await p.mouse.click(490,280);await p.mouse.click(850,474);
    if(solid){
+    await checkNoHints();
     await click('raise');await wait();await p.fill('#height','20');await p.keyboard.press('Tab');await click('next');await wait();
-    await click('iso');await wait();await p.mouse.click(670,300)
+    await click('iso');await wait();await p.mouse.click(670,300);
+    await checkNoHints();
+    await click('pick-face');await p.mouse.click(670,300)
    }
    const before=(await read()).undo;
    for(const tool of ['fillet','bevel']){
@@ -22,10 +32,13 @@ const {chromium}=require('playwright'),fs=require('fs'),assert=require('node:ass
     if(src.includes('id="finishHint"')){
      const hint=p.locator('#finishHint');
      const name=tool==='fillet'?'フィレット':'面取り';
-     assert.equal(await hint.innerText(),name+'をかけるのは最後がオススメです。\n設計変更がしにくくなります。');
-     const pos=await hint.boundingBox();
-     assert(Math.abs(pos.y+pos.height/2-754*.4)<1);
-     assert.equal(await hint.evaluate(el=>getComputedStyle(el).pointerEvents),'none');
+     if(!solid)assert(!await hint.isVisible());
+     else{
+      assert.equal(await hint.innerText(),name+'をかけるのは最後がオススメです。\n設計変更がしにくくなります。');
+      const pos=await hint.boundingBox();
+      assert(Math.abs(pos.y+pos.height/2-754*.4)<1);
+      assert.equal(await hint.evaluate(el=>getComputedStyle(el).pointerEvents),'none');
+     }
      await click('dismiss');await p.waitForSelector('#feature',{state:'hidden'});await wait();
      await click(tool);await p.waitForSelector('#featureRange');assert(!await hint.isVisible())
     }
