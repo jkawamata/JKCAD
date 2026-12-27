@@ -172,18 +172,21 @@ function testAdjacentFillet(source){
   const volume=parts=>parts.reduce((vol,{v})=>vol+v.slice(2).reduce((a,p,i)=>a+s.dp(v[0],s.vec(v[i+1],p))/6,0),0);
   assert(volume(s.stock)<volume(src)&&volume(s.stock)>.9*volume(src));
  }
- for(const normal of [[0,1,0],[0,-1,0],[1,0,0]]){
+ for(const dense of [false,true])for(const normal of [[0,1,0],[0,-1,0],[1,0,0]]){
   const s=fixture();
   const outline=[[-45,-9],[0,0],[0,28],[-30,28]];
   const q=s.finishSketchCorners(outline,new Set([0,1,3]),7,true);
   const notch=s.sketchCorner(outline,2,14,true).pts;
   // Reflect the rounded corner to form an inward arc.
-  const bend=notch.slice().reverse().map(p=>Object.assign([-14-p[0],42-p[1]],{arc:p.arc}));
+  // With 24 facets the R1 inset passes both terminal facets.
+  const bend=dense?Array.from({length:25},(_,i)=>Object.assign(
+   [-14*Math.sin(i*Math.PI/48),28-14*Math.cos(i*Math.PI/48)],{arc:notch[0].arc})):notch.slice().reverse().map(p=>Object.assign([-14-p[0],42-p[1]],{arc:p.arc}));
   q.splice(q.indexOf(outline[2]),1,...bend);
 
   const src=s.stock=s.prism(s.frame(normal),q,0,20);
   for(const p of src)p.face.owner=1;
   s.topology=null;s.history=[];
+  const bottom=src.filter(p=>s.dp(p.face.n,normal)<-.99999);
   const top=src.find(p=>s.dp(p.face.n,normal)>.99999).face;
   const walls=new Set(src.map(p=>p.face).filter(f=>f.round));
   assert(walls.size>0);
@@ -195,6 +198,7 @@ function testAdjacentFillet(source){
   s.apply(1);s.topology=null;s.checkCutBoundary(s.stock);
   const curved=s.stock.filter(p=>walls.has(p.face));
   assert.equal(new Set(curved.map(p=>p.face)).size,walls.size);
+  assert(bottom.length&&bottom.every(p=>s.stock.includes(p)));
   for(const p of curved)assert(Math.abs(Math.max(...p.v.map(v=>s.dp(v,normal)))-19)<1e-5);
  }
  for(const order of [[0,1,9],[0,9,1],[1,0,9],[1,9,0],[9,0,1],[9,1,0]])compare(fixture(),order,2,true);
