@@ -72,6 +72,27 @@ function testAdjacentFillet(source){
   }
   assert(JSON.stringify(s.stock.map(p=>p.v))===JSON.stringify(bulk.map(p=>p.v)),'different geometry '+order)
  }
+ // A sketched fillet creates a curved wall, not a fillet around the top.
+ for(const rounded of [[0,2],[0,1,2,3]]){
+  const s=fixture(),q=s.finishSketchCorners([[-10,-10],[10,-10],[10,30],[-10,10]],new Set(rounded),4,true);
+  const src=s.stock=s.prism(s.frame([0,1,0]),q,0,20);
+  for(const patch of src)patch.face.owner=1;
+  s.topology=null;s.history=[];
+  const top=src.find(p=>p.face.n[1]===1).face;
+  const walls=new Set(src.map(p=>p.face).filter(f=>f.round));
+  assert(walls.size>0);
+  s.pickKind='face';s.picked=new Set([top]);s.$('featureSize').valueAsNumber=1;
+  s.bevelSelection(top,true);
+  assert.equal(s.caption,'フィレット ・ '+(4+rounded.length)+' 辺');
+  assert(!s.$('applyFeature').disabled,s.$('featureError').textContent);
+  s.apply(1);s.topology=null;s.checkCutBoundary(s.stock);
+  const curved=s.stock.filter(p=>walls.has(p.face));
+  assert.equal(new Set(curved.map(p=>p.face)).size,walls.size);
+  for(const p of curved)assert(Math.abs(Math.max(...p.v.map(v=>v[1]))-19)<1e-5);
+  const applied=s.apply;
+  s.bevelSelection(top,true);
+  assert.equal(s.apply,applied,'already rounded rim should not be reselected');
+ }
  for(const order of [[0,1,9],[0,9,1],[1,0,9],[1,9,0],[9,0,1],[9,1,0]])compare(fixture(),order,2,true);
  for(const count of [4,5,6]){
  const s=fixture(),tip=[0,20,0],base=Array.from({length:count},(_,i)=>[15*Math.cos(Math.PI*2*i/count),0,15*Math.sin(Math.PI*2*i/count)]);
