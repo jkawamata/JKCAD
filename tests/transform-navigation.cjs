@@ -14,6 +14,8 @@ const {chromium}=require('playwright'),fs=require('fs'),assert=require('node:ass
  const open=async()=>{await m.click(510,365,{button:'right'});await click('menuRotate');await page.waitForSelector('#transformCancel')};
  await open();const base=await read();
  const cancel=await page.locator('#transformCancel').boundingBox();
+ assert.equal(await page.locator('#transformCancel').innerText(),'キャンセル');
+ assert.equal(cancel.width,(await page.locator('#transformDone').boundingBox()).width);
  assert.ok(cancel.height>=44&&cancel.width>=110);
  await m.move(470,330);await m.down({button:'right'});await m.move(502,346,{steps:5});await m.up({button:'right'});
  assert.ok((await read()).active);

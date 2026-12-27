@@ -1,10 +1,10 @@
 # JKCAD｜情報・技術科のための3D CAD
 
-**V4.97（ベータ版）**
+**V4.98（ベータ版）**
 
-[**ブラウザでJKCADを起動**](https://jkawamata.github.io/JKCAD/)　｜　[オフライン用HTMLをダウンロード](https://github.com/jkawamata/JKCAD/releases/download/v4.97-beta/JK_CAD.html)
+[**ブラウザでJKCADを起動**](https://jkawamata.github.io/JKCAD/)　｜　[オフライン用HTMLをダウンロード](https://github.com/jkawamata/JKCAD/releases/download/v4.98-beta/JK_CAD.html)
 
-[サムネイル付きの9作品を一括ダウンロード（ZIP）](https://github.com/jkawamata/JKCAD/releases/download/v4.97-beta/JKCAD_samples_V4.97.zip)　｜　[作品を個別に見る](./ベータ公開データ/)
+[サムネイル付きの9作品を一括ダウンロード（ZIP）](https://github.com/jkawamata/JKCAD/releases/download/v4.98-beta/JKCAD_samples_V4.98.zip)　｜　[作品を個別に見る](./ベータ公開データ/)
 
 [操作ガイドを読む（V4.87・作例9点）](https://jkawamata.github.io/JKCAD/docs/JKCAD_Manual_V4.87.html)　｜　[印刷用PDF（A4・29ページ）](./docs/JKCAD_Manual_V4.87.pdf)
 
@@ -15,13 +15,13 @@ JKCADは、情報・技術科の授業での活用を想定して開発された
 > [!IMPORTANT]
 > 現在はベータ版です。授業で使う前に、実際に使う端末で作図・保存・再読み込みをお試しください。自動保存はこのブラウザ内の最新1件のみです。大切な作品は別途 .jkcad 形式で保存してください。
 
-![JKCAD V4.97の作図画面。厚さ20 mmのL字部品に直径12 mmの貫通穴をあけた例](docs/JKCAD-example.png)
+![JKCAD V4.98の作図画面。厚さ20 mmのL字部品に直径12 mmの貫通穴をあけた例](docs/JKCAD-example.png)
 
 ## はじめ方
 
 オンラインで試すには、[JKCADを起動](https://jkawamata.github.io/JKCAD/) してください。オフラインで使う場合は次の手順で本体を保存します。
 
-1. [JK_CAD.html](https://github.com/jkawamata/JKCAD/releases/download/v4.97-beta/JK_CAD.html) をダウンロードします。
+1. [JK_CAD.html](https://github.com/jkawamata/JKCAD/releases/download/v4.98-beta/JK_CAD.html) をダウンロードします。
 2. 保存した `JK_CAD.html` を、WebGL 2に対応したブラウザで開きます。
 3. 画面左上のJKCADアイコンをクリックすると、操作の説明や「外部通信・ライセンス」を確認できます。
 
@@ -35,6 +35,10 @@ JKCADは、情報・技術科の授業での活用を想定して開発された
 2. 上部の「引き上げ」をクリックし、引き上げ量に **20 mm** を入力します。
 3. 「立体を確定」をクリックします。右上のキューブをドラッグし、正面・上・横から形を観察します。
 4. フォルダアイコンから「名前を付けて保存」を選び、作品を `.jkcad` 形式で保存します。
+
+## V4.98の変更点
+
+「移動量と回転量」パネルで「キャンセル」と「操作を確定」のボタンを同じ幅にそろえました。ボタンから「Esc」の表記を外し、Escキーで取り消せる機能はそのまま残しました。
 
 ## V4.97の主な変更点（V4.94以降）
 
