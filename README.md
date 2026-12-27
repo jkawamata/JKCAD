@@ -1,10 +1,12 @@
 # JKCAD｜情報・技術科のための3D CAD
 
-**V5.04**
+**V5.05**
 
-[**ブラウザでJKCADを起動**](https://jkawamata.github.io/JKCAD/)　｜　[オフライン用HTMLをダウンロード](https://github.com/jkawamata/JKCAD/releases/download/v5.04/JK_CAD.html)
+[**ブラウザでJKCADを起動**](https://jkawamata.github.io/JKCAD/)　｜　[オフライン用HTMLをダウンロード](https://github.com/jkawamata/JKCAD/releases/download/v5.05/JK_CAD.html)
 
-[サムネイル付きの9作品を一括ダウンロード（ZIP）](https://github.com/jkawamata/JKCAD/releases/download/v5.04/JKCAD_samples_V5.04.zip)　｜　[作品を個別に見る](./作例/)
+[サムネイル付きの9作品を一括ダウンロード（ZIP）](https://github.com/jkawamata/JKCAD/releases/download/v5.05/JKCAD_samples_V5.05.zip)　｜　[作品を個別に見る](./作例/)
+
+[木目のネームプレートを作る（動画・音声なし・4分57秒）](https://jkawamata.github.io/JKCAD/JKCAD_5.05_Silent.mp4)
 
 [操作ガイドを読む（V5.00・作例9点）](https://jkawamata.github.io/JKCAD/docs/JKCAD_Manual_V5.00.html)　｜　[印刷用PDF（A4・32ページ）](./docs/JKCAD_Manual_V5.00.pdf)
 
@@ -15,7 +17,7 @@ JKCADは、情報・技術科の授業での活用を想定して開発された
 > [!IMPORTANT]
 > 授業で使う前に、実際に使う端末で作図・保存・再読み込みをお試しください。自動保存はこのブラウザ内の最新1件のみです。大切な作品は別途 .jkcad 形式で保存してください。
 
-![JKCAD V5.04の作図画面。厚さ20 mmのL字部品に直径12 mmの貫通穴をあけた例](docs/JKCAD-example.png)
+![JKCAD V5.05の作図画面。広葉樹の木目を付けたネームプレート。直径8 mmの穴とSORAの彫り文字](docs/JKCAD-example.png)
 
 ## 中央教育審議会の答申とJKCADの授業活用
 
@@ -23,13 +25,13 @@ JKCADは、情報・技術科の授業での活用を想定して開発された
 
 答申は「情報・技術科」の授業例として、構想段階で3D CADを使って形を確かめたり、3Dプリンターで試作したりして、生徒が試行錯誤する機会を増やすことを挙げています。[同PDF 265ページ](https://www.mext.go.jp/content/20261224-mxt_kyoiku01-000054339_01.pdf#page=265)
 
-JKCADでは、例えば上のL字形部品の穴の位置を変え、4面表示で縁までの距離を見比べられます。設計案をSTLや3MFで書き出して試作し、実物で確かめた結果を次の設計に生かせます。
+JKCADでは、例えば上のネームプレートの穴の位置を変え、4面表示で縁までの距離を見比べられます。設計案をSTLや3MFで書き出して試作し、実物で確かめた結果を次の設計に生かせます。
 
 ## はじめ方
 
 オンラインで試すには、[JKCADを起動](https://jkawamata.github.io/JKCAD/) してください。オフラインで使う場合は次の手順で本体を保存します。
 
-1. [JK_CAD.html](https://github.com/jkawamata/JKCAD/releases/download/v5.04/JK_CAD.html) をダウンロードします。
+1. [JK_CAD.html](https://github.com/jkawamata/JKCAD/releases/download/v5.05/JK_CAD.html) をダウンロードします。
 2. 保存した `JK_CAD.html` を、WebGL 2に対応したブラウザで開きます。
 3. 画面左上のJKCADアイコンをクリックすると、操作マニュアル（要インターネット接続）や「外部通信・ライセンス」を確認できます。
 
@@ -37,12 +39,20 @@ JKCADでは、例えば上のL字形部品の穴の位置を変え、4面表示�
 
 ## 最初の立体を作る
 
-新しく起動した画面から、上の写真の土台となるL字形の立体を作ってみましょう。
+白紙から、写真のネームプレートを作ってみましょう。
 
-1. 左上のフォルダアイコンから「作例を開く」を選びます。
-2. 上部の「引き上げ」をクリックし、引き上げ量に **20 mm** を入力します。
-3. 「引き上げを確定」をクリックします。右上のキューブをドラッグし、正面・上・横から形を観察します。
-4. フォルダアイコンから「名前を付けて保存」を選び、作品を `.jkcad` 形式で保存します。
+1. 「長方形」で対角の2点をクリックし、幅を **80 mm**、縦を **40 mm** にします。
+2. 「フィレット」で四隅を半径 **6 mm** に丸め、「引き上げ」で厚みを **5 mm** にします。
+3. 板の上面を選んでスケッチをオンにします。左端から **10 mm**、上下の中央に直径 **8 mm** の円を描き、「穴あけ切断」で「貫通」を選びます。
+4. もう一度上面を選び、「文字」で名前を配置します。「穴あけ切断」で「貫通」をオフにし、深さ **1 mm** で彫ります。
+5. 板を右クリックして「素材・カラー」で「広葉樹」を選び、「素材の標準色で適用」を押します。右上のカメラでパースを確認し、画像をPNGで保存できます。
+6. 「作図に戻る」を押し、ファイルメニューの「名前を付けて保存」で編集用の `.jkcad` ファイルを保存します。
+
+## V5.05の変更点
+
+ファイルメニューの「作例を開く」を廃止しました。V5.00操作ガイドの冒頭でこのメニューを使う手順は、下記の動画またはREADMEの手順に置き換えてください。
+
+[木目のネームプレートを作る（動画・音声なし・4分57秒）](https://jkawamata.github.io/JKCAD/JKCAD_5.05_Silent.mp4)
 
 ## V5.04の変更点
 
