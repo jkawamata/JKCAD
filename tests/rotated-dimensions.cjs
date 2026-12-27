@@ -282,6 +282,7 @@ function testFillets(source){
   block('function editHandles(','function gripAt('),
   block('function startVertexEdit(','function reshapeVertex('),
   block('function previewVertex(','function drawVertexHandles('),
+  'function gridBypass(){return true}',
   'function point(e){return [e.clientX,e.clientY]}',
   'function sketchMap(){return {map:v=>v,inverse:(x,y)=>[x,y],usable:true}}',
   'function geometrySnap(){return null}'

@@ -1,10 +1,10 @@
 # JKCAD｜情報・技術科のための3D CAD
 
-**V4.88（ベータ版）**
+**V4.93（ベータ版）**
 
-[**ブラウザでJKCADを起動**](https://jkawamata.github.io/JKCAD/)　｜　[オフライン用HTMLをダウンロード](https://github.com/jkawamata/JKCAD/releases/download/v4.88-beta/JK_CAD.html)
+[**ブラウザでJKCADを起動**](https://jkawamata.github.io/JKCAD/)　｜　[オフライン用HTMLをダウンロード](https://github.com/jkawamata/JKCAD/releases/download/v4.93-beta/JK_CAD.html)
 
-[サムネイル付きの9作品を一括ダウンロード（ZIP）](https://github.com/jkawamata/JKCAD/releases/download/v4.88-beta/JKCAD_samples_V4.88.zip)　｜　[作品を個別に見る](./ベータ公開データ/)
+[サムネイル付きの9作品を一括ダウンロード（ZIP）](https://github.com/jkawamata/JKCAD/releases/download/v4.93-beta/JKCAD_samples_V4.93.zip)　｜　[作品を個別に見る](./ベータ公開データ/)
 
 [操作ガイドを読む（V4.87・作例9点）](https://jkawamata.github.io/JKCAD/docs/JKCAD_Manual_V4.87.html)　｜　[印刷用PDF（A4・29ページ）](./docs/JKCAD_Manual_V4.87.pdf)
 
@@ -15,13 +15,13 @@ JKCADは、情報・技術科の授業での活用を想定して開発された
 > [!IMPORTANT]
 > 現在はベータ版です。授業で使う前に、実際に使う端末で作図・保存・再読み込みをお試しください。自動保存はこのブラウザ内の最新1件のみです。大切な作品は別途 .jkcad 形式で保存してください。
 
-![JKCAD V4.88の作図画面。厚さ20 mmのL字部品に直径12 mmの貫通穴をあけた例](docs/JKCAD-example.png)
+![JKCAD V4.93の作図画面。厚さ20 mmのL字部品に直径12 mmの貫通穴をあけた例](docs/JKCAD-example.png)
 
 ## はじめ方
 
 オンラインで試すには、[JKCADを起動](https://jkawamata.github.io/JKCAD/) してください。オフラインで使う場合は次の手順で本体を保存します。
 
-1. [JK_CAD.html](https://github.com/jkawamata/JKCAD/releases/download/v4.88-beta/JK_CAD.html) をダウンロードします。
+1. [JK_CAD.html](https://github.com/jkawamata/JKCAD/releases/download/v4.93-beta/JK_CAD.html) をダウンロードします。
 2. 保存した `JK_CAD.html` を、WebGL 2に対応したブラウザで開きます。
 3. 画面左上のJKCADアイコンをクリックすると、操作の説明や「外部通信・ライセンス」を確認できます。
 
@@ -35,6 +35,14 @@ JKCADは、情報・技術科の授業での活用を想定して開発された
 2. 上部の「引き上げ」をクリックし、引き上げ量に **20 mm** を入力します。
 3. 「立体を確定」をクリックします。右上のキューブをドラッグし、正面・上・横から形を観察します。
 4. フォルダアイコンから「名前を付けて保存」を選び、作品を `.jkcad` 形式で保存します。
+
+## V4.93の主な変更点（V4.89以降）
+
+- スケッチ中は、Shiftで長方形を正方形に、直線を水平・垂直にそろえられます。スペースで方眼へのスナップだけを一時解除できます。
+- 引き上げ中にShiftを押しながら矢印をドラッグすると、正方形は一辺、円は直径に高さがそろいます。
+- フィレットと面取りに0.1 mm刻みのスライダーを追加しました。スケッチと立体の両方で、形を見ながら調整できます。
+- ボディの移動・回転中に視点を変えても操作を続けられます。「キャンセル」またはEscで開始時の位置と角度に戻せます。
+- タッチ操作では、図形やボディを0.5秒長押しすると操作メニューが開きます。2本指で画面を移動し、指を広げると拡大、狭めると縮小できます。
 
 ## V4.88の主な変更点
 
@@ -116,7 +124,7 @@ JKCADは、情報・技術科の授業での活用を想定して開発された
 
 - **追加平面**　辺1本を選ぶと、その辺を軸に角度を調整できます。辺1本と1点、または一直線上にない3点を選ぶと、それらを通る平面を作れます。CTRL＋クリックで選択を追加・解除し、直線の中央をCTRL＋クリックすると中点を選べます。
 - **素材**　ボディを右クリックして、白い磁器を含む12種類から選べます。
-- **スケッチ**　Shiftを押すとグリッドへのスナップだけを解除できます。辺の一部を消すにはスペースキーを押しながらドラッグします。
+- **スケッチ**　スペースを押すと方眼へのスナップだけを解除できます。辺の一部を消すには、スペースを押しながら辺をドラッグします。
 
 ## 主な機能
 
