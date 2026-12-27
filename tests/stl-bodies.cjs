@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),vm=require('node:vm');
 
 async function testSTL({file,block}){
  const noop=()=>{},controls={},$=id=>controls[id]??={};
- const s={$,bodyShown:()=>true,references:[],Blob,TextEncoder,TextDecoder,stage:'body',picked:new Set(),pickKind:'body',bodyColors:new Map(),
+ const s={$,visibleSketchDraft:noop,bodyShown:()=>true,references:[],Blob,TextEncoder,TextDecoder,stage:'body',picked:new Set(),pickKind:'body',bodyColors:new Map(),
   anim:false,drag:null,faceTilt:null,edgePreview:null,bodyChoice:null,sketch:()=>false,sectionVisible:()=>false,
   document:{createElement:()=>({click(){s.filename=this.download},remove:noop}),body:{append:noop}},setTimeout:noop,
   showDrawHint:message=>{s.hint=message},alert:message=>{throw Error(message)},URL:{createObjectURL:blob=>{s.output=blob}}};

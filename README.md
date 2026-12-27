@@ -1,14 +1,14 @@
 # JKCAD｜情報・技術科のための3D CAD
 
-**V5.08**
+**V5.09**
 
-[**ブラウザでJKCADを起動**](https://jkawamata.github.io/JKCAD/)　｜　[オフライン用HTMLをダウンロード](https://github.com/jkawamata/JKCAD/releases/download/v5.08/JK_CAD.html)
+[**ブラウザでJKCADを起動**](https://jkawamata.github.io/JKCAD/)　｜　[オフライン用HTMLをダウンロード](https://github.com/jkawamata/JKCAD/releases/download/v5.09/JK_CAD.html)
 
-[サムネイル付きの9作品を一括ダウンロード（ZIP）](https://github.com/jkawamata/JKCAD/releases/download/v5.08/JKCAD_samples_V5.08.zip)　｜　[作品を個別に見る](./作例/)
+[サムネイル付きの9作品を一括ダウンロード（ZIP）](https://github.com/jkawamata/JKCAD/releases/download/v5.09/JKCAD_samples_V5.09.zip)　｜　[作品を個別に見る](./作例/)
 
 [木目のネームプレートを作る（動画・音声なし・4分57秒）](https://jkawamata.github.io/JKCAD/JKCAD_5.05_Silent.mp4)
 
-[操作ガイドを読む（V5.00・作例9点）](https://jkawamata.github.io/JKCAD/docs/JKCAD_Manual_V5.00.html)　｜　[印刷用PDF（A4・32ページ）](./docs/JKCAD_Manual_V5.00.pdf)
+[操作ガイドを読む（V5.09・作例9点）](https://jkawamata.github.io/JKCAD/docs/JKCAD_Manual_V5.00.html)　｜　[印刷用PDF（A4・32ページ）](./docs/JKCAD_Manual_V5.00.pdf)
 
 JKCADは、情報・技術科の授業での活用を想定して開発された無料で使える3D CADです。ブラウザ上で平面に図形を描き、立体を設計できます。
 
@@ -31,7 +31,7 @@ JKCADでは、例えば上のネームプレートの穴の位置を変え、4�
 
 オンラインで試すには、[JKCADを起動](https://jkawamata.github.io/JKCAD/) してください。オフラインで使う場合は次の手順で本体を保存します。
 
-1. [JK_CAD.html](https://github.com/jkawamata/JKCAD/releases/download/v5.08/JK_CAD.html) をダウンロードします。
+1. [JK_CAD.html](https://github.com/jkawamata/JKCAD/releases/download/v5.09/JK_CAD.html) をダウンロードします。
 2. 保存した `JK_CAD.html` を、WebGL 2に対応したブラウザで開きます。
 3. 画面左上のJKCADアイコンをクリックすると、操作マニュアル（要インターネット接続）や「外部通信・ライセンス」を確認できます。
 
@@ -48,6 +48,12 @@ JKCADでは、例えば上のネームプレートの穴の位置を変え、4�
 5. 板を右クリックして「素材・カラー」で「広葉樹」を選び、「素材の標準色で適用」を押します。右上のカメラでパースを確認し、画像をPNGで保存できます。
 6. 「作図に戻る」を押し、ファイルメニューの「名前を付けて保存」で編集用の `.jkcad` ファイルを保存します。
 
+## V5.09の変更点
+
+スケッチを OFF にしても、点線で表示されている文字や図形を「SVGで出力（下書き）」から実寸の輪郭で保存できます。引き上げは不要です。
+
+操作ガイドを更新しました。5ページでは白紙からL字形を描く順番を図解し、20ページでは公開作例9作品の開き方を、27ページでは下書きのSVG出力を紹介しています。
+
 ## V5.08の変更点
 
 エクスポートの「出力名」には、日時とランダムな英大文字4文字を組み合わせた候補（例 `2026_12_27_2207_BNTQ`）が表示されます。名前を入力すると、同じ作品の次回以降の出力にも使われます。欄を空にすると自動命名に戻ります。
@@ -58,7 +64,7 @@ JKCADでは、例えば上のネームプレートの穴の位置を変え、4�
 
 ## V5.05の変更点
 
-ファイルメニューの「作例を開く」を廃止しました。V5.00操作ガイドの冒頭でこのメニューを使う手順は、下記の動画またはREADMEの手順に置き換えてください。
+ファイルメニューの「作例を開く」を廃止しました。下記の動画では、白紙からネームプレートを作る手順を紹介しています。
 
 [木目のネームプレートを作る（動画・音声なし・4分57秒）](https://jkawamata.github.io/JKCAD/JKCAD_5.05_Silent.mp4)
 
@@ -68,7 +74,7 @@ JKCADでは、例えば上のネームプレートの穴の位置を変え、4�
 
 ## V5.03の変更点
 
-- 左上のJKCADロゴから「操作マニュアル（V5.00）を開く」を選ぶと、別タブでマニュアルが開きます。ボタンの下にインターネット接続が必要なことを明記しました。
+- 左上のJKCADロゴから「操作マニュアルを開く」を選ぶと、別タブでマニュアルが開きます。ボタンの下にインターネット接続が必要なことを明記しました。
 - スペースキーを押しながら図形の一部を削除している間、方眼の目盛り表示の下に「図形の一部を削除中」と青字で表示します。
 - 左上のロゴの表記を「3D‐CAD Version 5.03」に変更しました。
 
