@@ -2,7 +2,7 @@ const {chromium}=require('playwright'),fs=require('fs'),assert=require('node:ass
 (async()=>{
  const b=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']});
  try{
- const page=await b.newPage({viewport:{width:1340,height:754}}),errors=[];
+ const page=await b.newPage({hasTouch:true,viewport:{width:1340,height:754}}),errors=[];
  page.setDefaultTimeout(4200);page.on('pageerror',e=>{console.log(e.message);errors.push(e.message)});
  const src=fs.readFileSync(process.argv[2]||'JK_CAD.html','utf8').replace('resize();\n})();',`
  window.observe=()=>({ready:!anim&&!pendingWork,active:rotationOpen(),picked:[...picked],camera:[yaw,pitch,roll,zoom],undo:undoList.length,geom:stock.map(a=>a.v)});
@@ -21,6 +21,16 @@ const {chromium}=require('playwright'),fs=require('fs'),assert=require('node:ass
  assert.ok((await read()).active);
  await click('iso');
  await page.fill('#offsetX','8');await k.press('Tab');await wait();assert.notDeepEqual((await read()).geom,base.geom);
+ const beforeToggle=await read();
+ for(const touch of [true,false]){
+  const button=page.locator('#collisionToggle'),on=await button.getAttribute('aria-pressed');
+  if(touch)await button.locator('svg').tap();else await button.click();
+  await wait();
+  assert.equal(await button.getAttribute('aria-pressed'),String(on!=='true'));
+  const now=await read();assert.ok(now.active,'collision toggle closed transform');
+  assert.deepEqual(now.geom,beforeToggle.geom);assert.deepEqual(now.picked,beforeToggle.picked);
+  assert.equal(now.undo,beforeToggle.undo);assert.equal(Number(await page.inputValue('#offsetX')),8)
+ }
  const cube=await page.locator('#viewCube').boundingBox();
  await m.move(cube.x+cube.width/2,cube.y+cube.height/2);await m.down();await m.move(cube.x+20,cube.y+26,{steps:6});await m.up();
  assert.notDeepEqual((await read()).camera,base.camera);assert.ok((await read()).active);

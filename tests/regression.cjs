@@ -3,14 +3,14 @@ const fs=require('node:fs');
 const path=require('node:path');
 const vm=require('node:vm');
 
-function latestBeta(){
+function latestApp(){
  const root=path.resolve(__dirname,'..');
- const files=fs.readdirSync(root).filter(name=>/^JK_CAD_V\d+\.\d+_beta\.html$/.test(name));
+ const files=fs.readdirSync(root).filter(name=>/^JK_CAD_V\d+\.\d+\.html$/.test(name));
  if(!files.length){
   // GitHub Pages publishes a single HTML file without the version suffix.
   const published=path.join(root,'JK_CAD.html');
   if(fs.existsSync(published))return published;
-  throw Error('JKCAD のベータ版または JK_CAD.html が見つかりません。');
+  throw Error('JK_CAD.html が見つかりません。');
  }
  return path.join(root,files.sort((a,b)=>a.localeCompare(b,'en',{numeric:true})).at(-1));
 }
@@ -33,7 +33,7 @@ function loadSource(file){
 async function run(suites){
  let source;
  try{
-  const file=process.argv[2]||latestBeta();
+  const file=process.argv[2]||latestApp();
   console.log('JKCAD 自動検証　'+path.basename(file));
   source=loadSource(file);
  }catch(e){

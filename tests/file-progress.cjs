@@ -17,7 +17,7 @@ const {chromium}=require('playwright'),fs=require('fs'),assert=require('node:ass
    async close(){saved=true}
   })});
  });
- const cup=path.resolve(process.argv[3]||'ベータ公開データ/Coffee_Cup_Saucer_Flared.jkcad');
+ const cup=path.resolve(process.argv[3]||'作例/Coffee_Cup_Saucer_Flared.jkcad');
  await p.setInputFiles('#projectFile',cup);
  await p.waitForFunction(()=>document.title.includes('Coffee_Cup')&&document.querySelector('#fileProgress').hidden);
  await p.evaluate(()=>document.querySelector('#saveProjectAs').click());
