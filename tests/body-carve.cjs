@@ -71,14 +71,14 @@ function testCarve({file,block}){
  cut(box(3,10,12,-2,2,2,8),null); // face contact
  cut(box(3,-12,12,-12,12,-1,12),null); // entire target removed
  cut(box(3,-10,10,-10,10,0,10),null);
- testChoices(cad,file,block,plate,side,other,checkShell);
+ testChoices(cad,file,block,plate,side,other,checkShell,box);
  return '1回で確定、型の表示・保持・削除、入替・取消、元に戻す・やり直し、内部空洞、円筒、接触と全消失の防止'
 }
 // Exercise the actual command, selection, confirmation, and history handlers.
 // The UI controls and mesh upload are in-memory stand-ins for the browser.
-function testChoices(cad,file,block,plate,tool,other,checkShell){
+function testChoices(cad,file,block,plate,tool,other,checkShell,box){
  const controls={},noop=()=>{};
- const $=id=>controls[id]??={replaceChildren:noop,add:noop,getAttribute:()=>id==="carve"?"くり抜き":id,setAttribute:noop,classList:{toggle:noop}};
+ const $=id=>controls[id]??={ownerDocument:{createElement:()=>({})},append:noop,replaceChildren:noop,add:noop,getAttribute:()=>id==="carve"?"くり抜き":id,setAttribute:noop,classList:{toggle:noop}};
  const original=[...tool,...other,...plate];
  const uploads=[];
  const owners=(parts=cad.mesh.parts)=>[...new Set(parts.map(p=>p.face.owner))].sort((a,b)=>a-b);
@@ -103,6 +103,7 @@ function testChoices(cad,file,block,plate,tool,other,checkShell){
   block('function snapshot(){',"document.addEventListener('keydown'"),
   block('function applyBodies(','const moveWarning='),
   block('const joinSources=new WeakMap();','function carveShell('),
+  block('function sectionBody(',"$('sectionCut').onclick="),
   block('function endBodyChoice(','function bodyShortcut('),
   block('function selectBodies(','c.ondblclick='),
   block('function pickSurface(','let drafts=new Map();'),
@@ -180,6 +181,31 @@ function testChoices(cad,file,block,plate,tool,other,checkShell){
  click('carve');cad.selectBodies([22,3],false,1);apply();
  assert(!warning.open);
  assert.deepEqual(owners(),[22]);click('undo');assert.equal(cad.stock,joined);
+ if(typeof cad.carveDifference==='function'){
+  // Two plates, two crossing dies and one unused die. Each plate becomes three pieces.
+  const batch=plate.concat(box(8,-10,10,-10,10,12,22),box(9,-6,-4,-12,12,-1,24),
+   box(10,4,6,-12,12,-1,24),box(11,25,30,0,1,0,1));
+  cad.drafts=new Map();const before=cad.undoCount(),first=cad.nextPart;
+  cad.stock=cad.mesh.parts=batch;cad.picked.clear();
+  click('carve');click('targetMode');cad.selectBodies([7,8],false,1);
+  click('toolMode');cad.pickSurface(9,0);choose('carveTool',10);choose('carveTool',11);
+  assert.deepEqual([...cad.picked],[7,8,9,10,11]);
+  click('carveSwap');assert.deepEqual([...cad.picked],[9,10,11,7,8]);click('carveSwap');
+  $('carveSplit').checked=true;apply();
+  assert($('bodyChoice').hidden,$('choiceHint').textContent);
+  assert.equal(cad.undoCount(),before+1);
+  assert.deepEqual(owners(),[7,8,11,first,first+1,first+2,first+3]);
+  for(const id of owners())if(id!==11)checkShell(cad.stock.filter(p=>p.face.owner===id),id,id<first?1600:800);
+  const cut=cad.stock;click('undo');assert.equal(cad.stock,batch);click('redo');assert.equal(cad.stock,cut);
+  click('undo');cad.picked.clear();
+  // The second target is swallowed. Do not commit the first cut or discard any tool.
+  const fail=plate.concat(box(8,0,1,0,1,12,13),box(9,-2,2,-2,2,5,15));
+  cad.stock=cad.mesh.parts=fail;click('carve');click('targetMode');
+  cad.selectBodies([7,8],false,1);choose('carveTool',9);apply();
+  assert.match($('choiceHint').textContent,/ボディ 8.*すべて/);
+  assert.equal(cad.stock,fail);assert.equal(cad.undoCount(),before);click('choiceCancel');
+  cad.stock=cad.mesh.parts=joined;cad.picked.clear()
+ }
  // Cancelling before asynchronous processing runs must not replace the mesh.
  let pending;
  cad.processing=(label,work)=>{pending=work};

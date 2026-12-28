@@ -40,13 +40,9 @@ window.testList={
   assert.deepEqual(await page.evaluate(()=>testList.ids()),[1,2]);
   for(const [width,height] of [[1024,768],[768,1024],[1180,660]]){
    await page.setViewportSize({width,height});
-   await page.tap('#bodyActions');
-   assert.equal(await page.isVisible('#menuRotate'),true);
+   assert.equal(await page.locator('#bodyActions').count(),0);
+   assert.doesNotMatch(await page.innerText('#status'),/「操作」/);
    assert.deepEqual(await page.evaluate(()=>testList.ids()),[1,2]);
-   const rect=await page.locator('#bodyActions').boundingBox();
-   assert(Math.abs(rect.height-44)<1);
-   await page.keyboard.press('Escape');
-   assert.equal(await page.isVisible('#bodyMenu'),false)
   }
   await first.locator('button').last().click();
   await first.locator('input').fill('コンパスの針');

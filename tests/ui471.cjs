@@ -40,7 +40,9 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  await click('listToggle');await click('carve');
  const names=p.locator('#bodyRows .name');
  await names.nth(0).click();await names.nth(1).click();
- assert.equal(await p.inputValue('#carveTarget'),'1');assert.equal(await p.inputValue('#carveTool'),'2');
+ if(await p.locator('#targets').count()){
+  assert.match(await p.innerText('#targets'),/ボディ 1/);assert.match(await p.innerText('#tools'),/ボディ 2/);
+ }else{assert.equal(await p.inputValue('#carveTarget'),'1');assert.equal(await p.inputValue('#carveTool'),'2')}
  assert(await p.isEnabled('#choiceApply'));await names.nth(0).click();assert(await p.isDisabled('#choiceApply'));
  await click('choiceCancel');await click('listToggle');console.log('carve OK');
  for(const k of ['body','edge','vertex'])await click('pick-'+k);

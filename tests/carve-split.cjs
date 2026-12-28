@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),vm=require('node:vm');
 
 function testSplit({file,block}){
- const noop=()=>{},controls={},$=id=>controls[id]??={replaceChildren:noop,add:noop,getAttribute:()=>id,
+ const noop=()=>{},controls={},$=id=>controls[id]??={ownerDocument:{createElement:()=>({})},append:noop,replaceChildren:noop,add:noop,getAttribute:()=>id,
   setAttribute:noop,addEventListener:noop,classList:{toggle:noop}};
  const s={$,window:{addEventListener:noop},Option:class{},picked:new Set(),pickKind:'body',pickModes:new Set(['body']),
   stage:'body',renderer:noop,p:[],history:[],references:[],nextPart:3,groundHalfMM:500,collisionOn:true,
