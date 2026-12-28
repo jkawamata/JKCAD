@@ -72,6 +72,34 @@ function testBossFillet({file,block}){
  }
  for(const sides of [6,5,8,4]){
   const ring=(n,r,turn=0)=>Array.from({length:n},(_,i)=>[Math.cos(i*2*Math.PI/n+turn)*r,Math.sin(i*2*Math.PI/n+turn)*r]);
+  if(sides===6)for(const turn of [0,.23,Math.PI/6]){
+   const hex=ring(6,21,turn);
+   const block=cad.subtract(solid(1,square(30),0,36),solid(2,hex,12,37));
+   for(const p of block)p.face.owner=1;
+   const ft=cad.extractFeatures(block);
+   assert.equal(ft.edges.length,30);
+   const vertical=ft.edges.filter(e=>e.segments.some(s=>s.ends.every(n=>Math.hypot(n.v[0],n.v[2])<25)&&!close(s.ends[0].v[1],s.ends[1].v[1])));
+   assert.equal(vertical.length,6);
+   for(const edges of [ft.edges,vertical,vertical.slice(0,1)]){
+    let parts;
+    const failed=[];
+    try{parts=cad.edgeStock(1,new Set(edges),null,false,ft,block)}
+    catch(err){
+     if(err.name!=='Error')throw err;
+     parts=cad.partialEdges(edges,ft,block,1,false,failed)
+    }
+    assert.equal(failed.length,0,'角形の台座、六角穴 C1 '+edges.length+'辺');
+    verify(parts,1,'角形の台座 C1');
+    const full=edges===ft.edges;
+    const strips=parts.filter(({face,v})=>face.band&&!face.round&&Math.abs(face.n[1])<eps&&
+      v.some(p=>close(p[1],full?13:12))&&v.some(p=>close(p[1],full?35:36))&&v.every(p=>Math.hypot(p[0],p[2])<25));
+    assert.equal(strips.length,full?6:edges.length);
+    for(const edge of full?vertical:edges){
+     const [x,,z]=edge.segments[0].ends[0].v;
+     assert(strips.some(({v})=>v.every(p=>close(Math.hypot(p[0]-x,p[2]-z),1))));
+    }
+   }
+  }
   if(sides===6){
    const hex=ring(6,21,.23);
    const block=cad.subtract(solid(1,square(30),0,36),solid(2,hex,12,37));
@@ -194,7 +222,7 @@ function testBossFillet({file,block}){
    assert.ok(partial.parts.filter(p=>p.face.fillet).every(p=>preserved.has(p)),label+' 台座の丸みを保持')
   }
  }
- return '円柱の多角形止まり穴のC1、0°・35°・45°で角柱24辺と四隅C1の36辺（旧版を含む）、上面・根元・全辺のR1、くぼみ、台座の丸みの保持、閉殻・面の向き・寸法と過大半径'
+ return '角形台座の六角穴C1（全30辺・縦6辺・単独1辺）、円柱の多角形止まり穴のC1、0°・35°・45°で角柱24辺と四隅C1の36辺（旧版を含む）、上面・根元・全辺のR1、くぼみ、台座の丸みの保持、閉殻・面の向き・寸法と過大半径'
 }
 
 module.exports={'台座上の突起のフィレット':testBossFillet};

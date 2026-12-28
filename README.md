@@ -1,10 +1,10 @@
 # JKCAD｜情報・技術科のための3D CAD
 
-**V5.21**
+**V5.24**
 
-[**ブラウザでJKCADを起動**](https://jkawamata.github.io/JKCAD/)　｜　[オフライン用HTMLをダウンロード](https://github.com/jkawamata/JKCAD/releases/download/v5.21/JK_CAD.html)
+[**ブラウザでJKCADを起動**](https://jkawamata.github.io/JKCAD/)　｜　[オフライン用HTMLをダウンロード](https://github.com/jkawamata/JKCAD/releases/download/v5.24/JK_CAD.html)
 
-[サムネイル付きの9作品を一括ダウンロード（ZIP）](https://github.com/jkawamata/JKCAD/releases/download/v5.21/JKCAD_samples_V5.21.zip)　｜　[作品を個別に見る](./作例/)
+[サムネイル付きの9作品を一括ダウンロード（ZIP）](https://github.com/jkawamata/JKCAD/releases/download/v5.24/JKCAD_samples_V5.24.zip)　｜　[作品を個別に見る](./作例/)
 
 [木目のネームプレートを作る（動画・音声なし・4分57秒）](https://jkawamata.github.io/JKCAD/JKCAD_5.05_Silent.mp4)
 
@@ -31,7 +31,7 @@ JKCADでは、例えば上のネームプレートの穴の位置を変え、4�
 
 オンラインで試すには、[JKCADを起動](https://jkawamata.github.io/JKCAD/) してください。オフラインで使う場合は次の手順で本体を保存します。
 
-1. [JK_CAD.html](https://github.com/jkawamata/JKCAD/releases/download/v5.21/JK_CAD.html) をダウンロードします。
+1. [JK_CAD.html](https://github.com/jkawamata/JKCAD/releases/download/v5.24/JK_CAD.html) をダウンロードします。
 2. 保存した `JK_CAD.html` を、WebGL 2に対応したブラウザで開きます。
 3. 画面左上のJKCADアイコンをクリックすると、操作マニュアル（要インターネット接続）や「外部通信・ライセンス」を確認できます。
 
@@ -48,12 +48,18 @@ JKCADでは、例えば上のネームプレートの穴の位置を変え、4�
 5. 板を右クリックして「素材・カラー」で「広葉樹」を選び、「素材の標準色で適用」を押します。右上のカメラでパースを確認し、画像をPNGで保存できます。
 6. 「作図に戻る」を押し、ファイルメニューの「名前を付けて保存」で編集用の `.jkcad` ファイルを保存します。
 
+## V5.24の変更点（V5.22〜V5.24）
+
+- **六角穴の面取り**　角形の台座に六角形のくぼみを作ったとき、内側の縦6辺が未加工で残る問題を修正しました。ボディ全体のほか、縦6辺だけ、または縦1辺だけを選んで面取りできます。
+- **スケッチの貼り付け**　空白を右クリックすると貼り付け専用のメニューが開きます。iPadでは長押しで開けます。
+- **貼り付け位置のスナップ**　方眼よりも近くの頂点・端点・中点・交点・中心・辺を優先し、吸着位置にマーカーと名称を表示します。スペースキーを押している間は方眼へのスナップだけを解除できます。
+
 ## V5.21の変更点
 
 スケッチで図形をコピー、切り取り、貼り付けできるようになりました。範囲選択した複数の図形やグループも、位置関係を保って複製できます。
 
 - 図形を右クリックして「コピー」を選び、貼り付けたい位置の空白を右クリックして「貼り付け」を選びます。iPadでは長押しでメニューを開き、「ペースト」を選びます。
-- キーボードでは Windows の Ctrl+C／Ctrl+V、Mac の ⌘C／⌘V が使えます。貼り付けるたびに右下へ方眼1目盛り分ずらして配置します。
+- キーボードでは Windows の Ctrl+C／Ctrl+V、Mac の ⌘C／⌘V が使えます。
 
 ## V5.20の変更点（V5.18〜V5.20）
 
