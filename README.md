@@ -8,7 +8,7 @@
 
 [木目のネームプレートを作る（動画・音声なし・4分57秒）](https://jkawamata.github.io/JKCAD/JKCAD_5.05_Silent.mp4)
 
-[操作ガイドを読む（V5.09）](https://jkawamata.github.io/JKCAD/docs/JKCAD_Manual_V5.00.html)　｜　[印刷用PDF（A4・32ページ）](./docs/JKCAD_Manual_V5.00.pdf)
+[操作ガイドを読む（V5.40・作例13点）](https://jkawamata.github.io/JKCAD/docs/JKCAD_Manual_V5.00.html)　｜　[印刷用PDF（A4・32ページ）](./docs/JKCAD_Manual_V5.00.pdf)
 
 JKCADは、情報・技術科の授業での活用を想定して開発された無料で使える3D CADです。ブラウザ上で平面に図形を描き、立体を設計できます。
 
@@ -58,6 +58,8 @@ JKCADでは、例えば上のネームプレートの穴の位置を変え、4�
 - **航空機**　[零式艦上戦闘機](https://github.com/jkawamata/JKCAD/raw/refs/heads/main/作例/零式艦上戦闘機.jkcad)
 
 ## V5.40の変更点（V5.39〜V5.40）
+
+- **操作ガイド**　20〜24ページに、13作品の一覧、観察のポイント、個別ダウンロードリンクを掲載しました。
 
 - **ファイル名の引き継ぎ**　作品を開くと、保存時とエクスポート時に元のファイル名が入ります。新規作成すると名前が空欄に戻ります。
 - **出力名の入力**　日時とランダムな英字による自動命名を廃止しました。出力名が空欄のときは、名前を入力してからエクスポートしてください。PDFやPNGの保存時にも、名前が未設定なら入力を求めます。
