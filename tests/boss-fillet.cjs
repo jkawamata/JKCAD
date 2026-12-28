@@ -70,6 +70,51 @@ function testBossFillet({file,block}){
   }
   return {parts,failed}
  }
+ for(const sides of [6,5,8,4]){
+  const ring=(n,r,turn=0)=>Array.from({length:n},(_,i)=>[Math.cos(i*2*Math.PI/n+turn)*r,Math.sin(i*2*Math.PI/n+turn)*r]);
+  if(sides===6){
+   const hex=ring(6,21,.23);
+   const block=cad.subtract(solid(1,square(30),0,36),solid(2,hex,12,37));
+   for(const p of block)p.face.owner=1;
+   const ft=cad.extractFeatures(block);
+   for(const wide of [false,true]){
+    const option={wide};
+    const result=cad.edgeStock(3,new Set(ft.edges),null,true,ft,block,null,option);
+    verify(result,1,'六角形のくぼみ');
+    assert.ok(option.available);
+    const rv=wide?6:3;
+    const vertices=result.flatMap(p=>p.v);
+    for(const point of hex){
+     const [x,,z]=cad.at(cad.plane,point.map(v=>v*(1-rv/(21*Math.cos(Math.PI/6)))));
+     for(const [height,r] of [[12,rv-3],[15,rv],[33,rv],[36,rv+3]]){
+      const arc=new Set(vertices.filter(([a,h,b])=>close(h,height)&&close(Math.hypot(a-x,b-z),r)).map(v=>v.map(n=>n.toFixed(6)).join(',')));
+      assert.ok(arc.size>=(r?13:1),'六角形の角 h='+height+' R='+r)
+     }
+    }
+   }
+  }
+  const base=cad.prism(cad.plane,ring(96,30),0,36,true);
+  const src=cad.subtract(base,solid(2,ring(sides,24,.23),22,37));
+  for(const p of src)p.face.owner=1;
+  const ft=cad.extractFeatures(src);
+  assert.equal(ft.edges.length,3*sides+2);
+  for(const fillet of sides===6?[false,true]:[false]){
+   const failed=[];
+   const parts=cad.partialEdges(ft.edges,ft,src,1,fillet,failed);
+   assert.equal(failed.length,0,sides+'角形の止まり穴');
+   verify(parts,1,'pocket');
+   if(!fillet){
+    // A C1 upright strip starts 1 mm from the original corner on each wall.
+    const strips=parts.filter(({face,v})=>face.band&&!face.round&&Math.abs(face.n[1])<eps&&
+      v.some(p=>close(p[1],23))&&v.some(p=>close(p[1],35)));
+    assert.equal(strips.length,sides);
+    for(const point of ring(sides,24,.23)){
+     const [x,,z]=cad.at(cad.plane,point);
+     assert(strips.some(({v})=>v.every(p=>close(Math.hypot(p[0]-x,p[2]-z),1))));
+    }
+   }
+  }
+ }
  for(const angle of [0,35,45])for(const kind of ['角柱','C1結合','C1面取り','旧版C1']){
   const a=angle*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
   const label=kind+' '+angle+'°';
@@ -149,7 +194,7 @@ function testBossFillet({file,block}){
    assert.ok(partial.parts.filter(p=>p.face.fillet).every(p=>preserved.has(p)),label+' 台座の丸みを保持')
   }
  }
- return '0°・35°・45°で角柱24辺と四隅C1の36辺（旧版を含む）、上面・根元・全辺のR1、くぼみ、台座の丸みの保持、閉殻・面の向き・寸法と過大半径'
+ return '円柱の多角形止まり穴のC1、0°・35°・45°で角柱24辺と四隅C1の36辺（旧版を含む）、上面・根元・全辺のR1、くぼみ、台座の丸みの保持、閉殻・面の向き・寸法と過大半径'
 }
 
 module.exports={'台座上の突起のフィレット':testBossFillet};

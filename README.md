@@ -1,10 +1,10 @@
 # JKCAD｜情報・技術科のための3D CAD
 
-**V5.17**
+**V5.20**
 
-[**ブラウザでJKCADを起動**](https://jkawamata.github.io/JKCAD/)　｜　[オフライン用HTMLをダウンロード](https://github.com/jkawamata/JKCAD/releases/download/v5.17/JK_CAD.html)
+[**ブラウザでJKCADを起動**](https://jkawamata.github.io/JKCAD/)　｜　[オフライン用HTMLをダウンロード](https://github.com/jkawamata/JKCAD/releases/download/v5.20/JK_CAD.html)
 
-[サムネイル付きの9作品を一括ダウンロード（ZIP）](https://github.com/jkawamata/JKCAD/releases/download/v5.17/JKCAD_samples_V5.17.zip)　｜　[作品を個別に見る](./作例/)
+[サムネイル付きの9作品を一括ダウンロード（ZIP）](https://github.com/jkawamata/JKCAD/releases/download/v5.20/JKCAD_samples_V5.20.zip)　｜　[作品を個別に見る](./作例/)
 
 [木目のネームプレートを作る（動画・音声なし・4分57秒）](https://jkawamata.github.io/JKCAD/JKCAD_5.05_Silent.mp4)
 
@@ -31,7 +31,7 @@ JKCADでは、例えば上のネームプレートの穴の位置を変え、4�
 
 オンラインで試すには、[JKCADを起動](https://jkawamata.github.io/JKCAD/) してください。オフラインで使う場合は次の手順で本体を保存します。
 
-1. [JK_CAD.html](https://github.com/jkawamata/JKCAD/releases/download/v5.17/JK_CAD.html) をダウンロードします。
+1. [JK_CAD.html](https://github.com/jkawamata/JKCAD/releases/download/v5.20/JK_CAD.html) をダウンロードします。
 2. 保存した `JK_CAD.html` を、WebGL 2に対応したブラウザで開きます。
 3. 画面左上のJKCADアイコンをクリックすると、操作マニュアル（要インターネット接続）や「外部通信・ライセンス」を確認できます。
 
@@ -47,6 +47,12 @@ JKCADでは、例えば上のネームプレートの穴の位置を変え、4�
 4. もう一度上面を選び、「文字」で名前を配置します。「穴あけ切断」で「貫通」をオフにし、深さ **1 mm** で彫ります。
 5. 板を右クリックして「素材・カラー」で「広葉樹」を選び、「素材の標準色で適用」を押します。右上のカメラでパースを確認し、画像をPNGで保存できます。
 6. 「作図に戻る」を押し、ファイルメニューの「名前を付けて保存」で編集用の `.jkcad` ファイルを保存します。
+
+## V5.20の変更点（V5.18〜V5.20）
+
+- **iPadでの作図**　メニューなどに指が触れたときのページ全体の拡大を抑えました。作図面では、これまでどおり2本指でモデルを拡大・縮小できます。
+- **フィレット**　六角形などのくぼみがあるボディを選ぶと、対応する形状では「くぼみの縦の角を半径の2倍にする」を選べます。底の輪郭にも丸みを残したいときに使います。
+- **面取り**　円柱に六角形のくぼみを作ったとき、内壁の縦の辺も底や開口部と一緒に面取りできるようにしました。
 
 ## V5.17の変更点
 
