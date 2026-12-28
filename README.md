@@ -4,11 +4,11 @@
 
 [**ブラウザでJKCADを起動**](https://jkawamata.github.io/JKCAD/)　｜　[オフライン用HTMLをダウンロード](https://github.com/jkawamata/JKCAD/releases/download/v5.40/JK_CAD.html)
 
-[サムネイル付きの9作品を一括ダウンロード（ZIP）](https://github.com/jkawamata/JKCAD/releases/download/v5.38/JKCAD_samples_V5.38.zip)　｜　[作品を個別に見る](./作例/)
+[サムネイル付きの13作品を一括ダウンロード（ZIP）](https://github.com/jkawamata/JKCAD/releases/download/v5.40/JKCAD_samples_V5.40.zip)　｜　[作品を個別に見る](./作例/)
 
 [木目のネームプレートを作る（動画・音声なし・4分57秒）](https://jkawamata.github.io/JKCAD/JKCAD_5.05_Silent.mp4)
 
-[操作ガイドを読む（V5.09・作例9点）](https://jkawamata.github.io/JKCAD/docs/JKCAD_Manual_V5.00.html)　｜　[印刷用PDF（A4・32ページ）](./docs/JKCAD_Manual_V5.00.pdf)
+[操作ガイドを読む（V5.09）](https://jkawamata.github.io/JKCAD/docs/JKCAD_Manual_V5.00.html)　｜　[印刷用PDF（A4・32ページ）](./docs/JKCAD_Manual_V5.00.pdf)
 
 JKCADは、情報・技術科の授業での活用を想定して開発された無料で使える3D CADです。ブラウザ上で平面に図形を描き、立体を設計できます。
 
@@ -47,6 +47,15 @@ JKCADでは、例えば上のネームプレートの穴の位置を変え、4�
 4. もう一度上面を選び、「文字」で名前を配置します。「穴あけ切断」で「貫通」をオフにし、深さ **1 mm** で彫ります。
 5. 板を右クリックして「素材・カラー」で「広葉樹」を選び、「素材の標準色で適用」を押します。右上のカメラでパースを確認し、画像をPNGで保存できます。
 6. 「作図に戻る」を押し、ファイルメニューの「名前を付けて保存」で編集用の `.jkcad` ファイルを保存します。
+
+## 作例13点
+
+作品名をクリックすると、編集できる .jkcad ファイルをダウンロードできます。ZIPを展開したら「作例」フォルダをJKCADの「作品一覧」で開いてください。
+
+- **文房具**　[鉛筆](https://github.com/jkawamata/JKCAD/raw/refs/heads/main/作例/鉛筆.jkcad) ・ [シャープペン](https://github.com/jkawamata/JKCAD/raw/refs/heads/main/作例/シャープペン.jkcad) ・ [消しゴム](https://github.com/jkawamata/JKCAD/raw/refs/heads/main/作例/消しゴム.jkcad) ・ [コンパス](https://github.com/jkawamata/JKCAD/raw/refs/heads/main/作例/コンパス.jkcad) ・ [折りたたみ定規](https://github.com/jkawamata/JKCAD/raw/refs/heads/main/作例/折りたたみ定規.jkcad)
+- **デジタル機器**　[ノートPC](https://github.com/jkawamata/JKCAD/raw/refs/heads/main/作例/ノートPC.jkcad) ・ [キーボード](https://github.com/jkawamata/JKCAD/raw/refs/heads/main/作例/キーボード.jkcad) ・ [スマートフォン](https://github.com/jkawamata/JKCAD/raw/refs/heads/main/作例/スマートフォン.jkcad)
+- **家具・日用品**　[台所の椅子](https://github.com/jkawamata/JKCAD/raw/refs/heads/main/作例/台所の椅子.jkcad) ・ [丸椅子](https://github.com/jkawamata/JKCAD/raw/refs/heads/main/作例/丸椅子.jkcad) ・ [本立て小説8冊](https://github.com/jkawamata/JKCAD/raw/refs/heads/main/作例/本立て小説8冊.jkcad) ・ [コーヒーカップ](https://github.com/jkawamata/JKCAD/raw/refs/heads/main/作例/コーヒーカップ.jkcad)
+- **航空機**　[零式艦上戦闘機](https://github.com/jkawamata/JKCAD/raw/refs/heads/main/作例/零式艦上戦闘機.jkcad)
 
 ## V5.40の変更点（V5.39〜V5.40）
 
@@ -125,7 +134,7 @@ JKCADでは、例えば上のネームプレートの穴の位置を変え、4�
 
 スケッチを OFF にしても、点線で表示されている文字や図形を「SVGで出力（下書き）」から実寸の輪郭で保存できます。引き上げは不要です。
 
-操作ガイドを更新しました。5ページでは白紙からL字形を描く順番を図解し、20ページでは公開作例9作品の開き方を、27ページでは下書きのSVG出力を紹介しています。
+操作ガイドを更新しました。5ページでは白紙からL字形を描く順番を図解し、20ページでは公開作例の開き方を、27ページでは下書きのSVG出力を紹介しています。
 
 ## V5.08の変更点（この自動命名はV5.40で廃止）
 
