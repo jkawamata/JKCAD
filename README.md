@@ -2,6 +2,8 @@
 
 **V5.40**
 
+**はじめての方へ**　[**JKCAD公式サイトで機能と作例を見る →**](https://sites.google.com/view/jkcad/)
+
 [**ブラウザでJKCADを起動**](https://jkawamata.github.io/JKCAD/)　｜　[オフライン用HTMLをダウンロード](https://github.com/jkawamata/JKCAD/releases/download/v5.40/JK_CAD.html)
 
 [サムネイル付きの13作品を一括ダウンロード（ZIP）](https://github.com/jkawamata/JKCAD/releases/download/v5.40/JKCAD_samples_V5.40.zip)　｜　[作品を個別に見る](./作例/)
