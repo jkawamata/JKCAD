@@ -260,6 +260,11 @@ footer span:not(:empty){background:#f9fcfdeb;border-radius:5px;padding:1px 5px}
 #feature{border:1px solid #acc8d3;border-radius:14px;padding:18px;color:#173d54;box-shadow:0 8px 32px #142f4629}
 #feature.edges{position:fixed;inset:auto;margin:0;width:min(284px,94vw);max-height:90vh;overflow:auto;font-size:14px}
 #feature.edges::backdrop{background:transparent}
+#feature.edges[open]{z-index:60;background:white}
+#edgeViewHint{display:block;width:100%;text-align:left;color:#456479;font-size:12px;line-height:1.5}
+#edgeViewHint[hidden]{display:none}
+.edgeView #view{touch-action:none}
+.edgeView :is(#commands,#leftDock,#bodyList,#selector,#historyBar,#sectionToggle,#perspective,#collisionToggle,#mast,.viewPair #single,.viewPair #four){opacity:.4;pointer-events:none}
 #featureError{color:#a24017;font-size:13px;max-width:245px}
 #featureError:empty{display:none}
 #feature::backdrop{background:#163b501a}
@@ -1105,7 +1110,7 @@ html,body,dialog,dialog::backdrop{touch-action:pan-x pan-y}
 <dialog id="feature"><form id="featureForm"><strong id="featureTitle" tabindex="-1" autofocus></strong><label><span id="featureLabel"></span> <input type="number" required step="any" min="0.01" inputmode="decimal" id="featureSize"> mm</label><section>
 <input id="featureRange" type="range" min="0.1" max="10" step="0.1" aria-labelledby="featureLabel" aria-describedby="featureStep">
 <small class="rangeScale"><span>0.1</span><span id="featureStep">0.1 mm刻み</span><span id="featureMax">10 mm</span></small>
-</section><label id="pocketOption" hidden><input type="checkbox" id="pocketWide"> くぼみの縦の角を半径の2倍にする</label><span id="featureError" role="alert"></span><div><button type="button" id="dismiss">キャンセル</button><button id="applyFeature" aria-keyshortcuts="Enter"></button></div></form></dialog>
+</section><label id="pocketOption" hidden><input type="checkbox" id="pocketWide"> くぼみの縦の角を半径の2倍にする</label><span id="featureError" role="alert"></span><small id="edgeViewHint" hidden>視点：ドラッグで回転　右ドラッグで移動<br>ホイールで拡大・縮小</small><div><button type="button" id="dismiss">キャンセル</button><button id="applyFeature" aria-keyshortcuts="Enter"></button></div></form></dialog>
 <style>
 #selector::before{content:"";position:absolute;left:50%;transform:translateX(-50%);top:-14px;width:84px;border-top:1px solid #afc5cf}
 #selector.small::before{width:68px;top:-10px}
@@ -1554,6 +1559,74 @@ function dismissDrawHint(){
 }
 window.addEventListener('pointerdown',dismissDrawHint,true);
 window.addEventListener('keydown',dismissDrawHint,true);
+// The edge panel stays open while the camera moves. Everything that could
+// change the model is held back until the operation is applied or cancelled.
+const edgeView={open:false,pointers:new Map(),pivot:null};
+function edgeViewAllows(target){
+ return !!target.closest?.('#feature,#cubeDock,#iso,#fit,#zoomIn,#zoomOut')
+}
+function openEdgeView(){
+ const dlg=$('feature'),points=bevelAnchor.points;
+ edgeView.open=true;edgeView.pivot=bounds(points).mid;edgeView.pointers.clear();
+ document.body.classList.add('edgeView');$('edgeViewHint').hidden=false;
+ dlg.addEventListener('close',()=>{
+  edgeView.open=false;edgeView.pointers.clear();
+  document.body.classList.remove('edgeView');$('edgeViewHint').hidden=true;
+  $('view').style.cursor='default'
+ },{once:true});
+ dlg.show()
+}
+// Turn about the selected edge, so that it does not drift out of sight.
+function orbitEdgeView(dx,dy,pane){
+ const place=()=>(pane?inPane(pane,()=>project(edgeView.pivot)):project(edgeView.pivot)).slice(0,2);
+ const before=place();
+ yaw+=dx*.008;pitch=Math.max(-Math.PI/2,Math.min(Math.PI/2,pitch+dy*.008));
+ if(pane)[pane.a,pane.b]=[yaw,pitch];
+ const after=place();
+ panX+=before[0]-after[0];panY+=before[1]-after[1];draw()
+}
+for(const type of ['pointerdown','pointermove','pointerup','pointercancel','mousedown','mouseup','click','dblclick','contextmenu','touchstart'])window.addEventListener(type,e=>{
+ if(!edgeView.open||edgeViewAllows(e.target))return;
+ const active=edgeView.pointers.get(e.pointerId);
+ e.stopImmediatePropagation();
+ if(e.cancelable)e.preventDefault();
+ if(type==='pointerdown'){
+  if(e.target!==$('view')||anim||e.pointerType==='mouse'&&![0,1,2].includes(e.button))return;
+  const [x,y]=point(e),pane=four?paneAt(x,y):null;
+  if(four&&!pane)return;
+  edgeView.pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,pan:e.button>0||e.shiftKey||!!pane&&pane.i!==1,pane:pane?.i});
+  try{$('view').setPointerCapture(e.pointerId)}catch{}
+  $('view').style.cursor='grabbing'
+ }else if(active&&type==='pointermove'){
+  if(anim)return;
+  const dx=e.clientX-active.x,dy=e.clientY-active.y,all=[...edgeView.pointers.values()];
+  if(all.length>1){
+   // Two fingers pan and pinch. Each finger contributes half of the motion.
+   const other=all.find(p=>p!==active),spread=()=>Math.hypot(active.x-other.x,active.y-other.y),before=spread();
+   active.x=e.clientX;active.y=e.clientY;
+   panX+=dx/2;panY+=dy/2;
+   const after=spread();
+   if(before>20&&after>20)setZoom(zoom*after/before,point({clientX:(active.x+other.x)/2,clientY:(active.y+other.y)/2}));
+   else draw();
+   return
+  }
+  active.x=e.clientX;active.y=e.clientY;
+  if(active.pan){panX+=dx;panY+=dy;draw()}
+  else orbitEdgeView(dx,dy,four?panes[active.pane]:null)
+ }else if(type==='pointerup'||type==='pointercancel'){
+  edgeView.pointers.delete(e.pointerId);
+  if(!edgeView.pointers.size)$('view').style.cursor='grab'
+ }else if(type==='pointermove')$('view').style.cursor='grab'
+},{capture:true,passive:false});
+window.addEventListener('keydown',e=>{
+ if(!edgeView.open||e.isComposing)return;
+ const inside=!!e.target.closest?.('#feature');
+ if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();$('feature').close();return}
+ if(inside||e.key==='Tab')return;
+ e.stopImmediatePropagation();
+ if(e.key==='Enter'){e.preventDefault();if(!e.repeat&&!$('applyFeature').disabled)$('featureForm').requestSubmit()}
+ else if(!(e.ctrlKey||e.metaKey)||/^[zysop]$/i.test(e.key))e.preventDefault()
+},true);
 function processing(name,work,preview=null){
  if(computing)return work();
  hideDrawHint();
@@ -6747,7 +6820,8 @@ function featureSize(title,text,value,apply,guard){
  // Give the heading initial focus before WebKit can select a number or show its keyboard.
  const touch=touchControls();
  dlg.classList.toggle('touchSlider',touch);
- $('dismiss').onclick=()=>dlg.close();dlg.showModal();
+ $('dismiss').onclick=()=>dlg.close();
+ if(stage==='body'&&bevelAnchor&&dlg.classList.contains('edges'))openEdgeView();else dlg.showModal();
  if(touch)$('featureTitle').focus({preventScroll:true});
  else{el.focus({preventScroll:true});el.select()}
 }
