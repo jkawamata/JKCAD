@@ -1,16 +1,16 @@
 # JKCAD｜情報・技術科のための3D CAD
 
-**V5.40**
+**V5.78**
 
 **はじめての方へ**　[**JKCAD公式サイトで機能と作例を見る →**](https://sites.google.com/view/jkcad/)
 
-[**ブラウザでJKCADを起動**](https://jkawamata.github.io/JKCAD/)　｜　[オフライン用HTMLをダウンロード](https://github.com/jkawamata/JKCAD/releases/download/v5.40/JK_CAD.html)
+[**ブラウザでJKCADを起動**](https://jkawamata.github.io/JKCAD/)　｜　[オフライン用HTMLを開く（GitHub）](https://github.com/jkawamata/JKCAD/blob/main/JK_CAD.html)
 
 [サムネイル付きの13作品を一括ダウンロード（ZIP）](https://github.com/jkawamata/JKCAD/releases/download/v5.40/JKCAD_samples_V5.40.zip)　｜　[作品を個別に見る](./作例/)
 
 [木目のネームプレートを作る（動画・音声なし・4分57秒）](https://jkawamata.github.io/JKCAD/JKCAD_5.05_Silent.mp4)
 
-[操作ガイドを読む（V5.40・作例13点）](https://jkawamata.github.io/JKCAD/docs/JKCAD_Manual_V5.00.html)　｜　[印刷用PDF（A4・32ページ）](./docs/JKCAD_Manual_V5.00.pdf)
+[操作ガイドを読む（V5.78・作例13点）](https://jkawamata.github.io/JKCAD/docs/JKCAD_Manual_V5.00.html)　｜　[印刷用PDF（A4・35ページ）](./docs/JKCAD_Manual_V5.00.pdf)
 
 JKCADは、情報・技術科の授業での活用を想定して開発された無料で使える3D CADです。ブラウザ上で平面に図形を描き、立体を設計できます。
 
@@ -33,7 +33,7 @@ JKCADでは、例えば上のネームプレートの穴の位置を変え、4�
 
 オンラインで試すには、[JKCADを起動](https://jkawamata.github.io/JKCAD/) してください。オフラインで使う場合は次の手順で本体を保存します。
 
-1. [JK_CAD.html](https://github.com/jkawamata/JKCAD/releases/download/v5.40/JK_CAD.html) をダウンロードします。
+1. [JK_CAD.html](https://github.com/jkawamata/JKCAD/blob/main/JK_CAD.html) を開き、右上の「Download raw file」（下向き矢印）で保存します。
 2. 保存した `JK_CAD.html` を、WebGL 2に対応したブラウザで開きます。
 3. 画面左上のJKCADアイコンをクリックすると、操作マニュアル（要インターネット接続）や「外部通信・ライセンス」を確認できます。
 
