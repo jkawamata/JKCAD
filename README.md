@@ -16,7 +16,7 @@
 
 [木目のネームプレートを作る（動画・音声なし・4分57秒）](https://jkawamata.github.io/JKCAD/JKCAD_5.05_Silent.mp4)
 
-[操作ガイドを読む（V5.78・作例13点）](https://jkawamata.github.io/JKCAD/docs/JKCAD_Manual_V5.00.html)　｜　[印刷用PDF（A4・35ページ）](./docs/JKCAD_Manual_V5.00.pdf)
+[操作ガイドを読む（V5.82・作例13点）](https://jkawamata.github.io/JKCAD/docs/JKCAD_Manual_V5.00.html)　｜　[印刷用PDF（A4・38ページ）](./docs/JKCAD_Manual_V5.00.pdf)
 
 JKCADは、情報・技術科の授業での活用を想定して開発された無料で使える3D CADです。ブラウザ上で平面に図形を描き、立体を設計できます。
 
