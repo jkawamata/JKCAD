@@ -18,7 +18,7 @@
 
 [**ブラウザでJKCADを起動**](https://jkawamata.github.io/JKCAD/)　｜　[オフライン用HTMLを開く（GitHub）](https://github.com/jkawamata/JKCAD/blob/main/JK_CAD.html)
 
-[サムネイル付きの13作品を一括ダウンロード（ZIP）](https://github.com/jkawamata/JKCAD/releases/download/v5.40/JKCAD_samples_V5.40.zip)　｜　[作品を個別に見る](./作例/)
+[サムネイル付きの13作品を一括ダウンロード（ZIP）](https://github.com/jkawamata/JKCAD/releases/download/v5.40/JKCAD_samples_JA_EN.zip)　｜　[作品を個別に見る](./作例/)
 
 [木目のネームプレートを作る（動画・音声なし・4分57秒）](https://jkawamata.github.io/JKCAD/JKCAD_5.05_Silent.mp4)
 
@@ -66,10 +66,10 @@ JKCADでは、例えば上のネームプレートの穴の位置を変え、4�
 
 作品名をクリックすると、編集できる .jkcad ファイルをダウンロードできます。ZIPを展開したら「作例」フォルダをJKCADの「作品一覧」で開いてください。
 
-- **文房具**　[鉛筆](https://github.com/jkawamata/JKCAD/raw/refs/heads/main/作例/鉛筆.jkcad) ・ [シャープペン](https://github.com/jkawamata/JKCAD/raw/refs/heads/main/作例/シャープペン.jkcad) ・ [消しゴム](https://github.com/jkawamata/JKCAD/raw/refs/heads/main/作例/消しゴム.jkcad) ・ [コンパス](https://github.com/jkawamata/JKCAD/raw/refs/heads/main/作例/コンパス.jkcad) ・ [折りたたみ定規](https://github.com/jkawamata/JKCAD/raw/refs/heads/main/作例/折りたたみ定規.jkcad)
-- **デジタル機器**　[ノートPC](https://github.com/jkawamata/JKCAD/raw/refs/heads/main/作例/ノートPC.jkcad) ・ [キーボード](https://github.com/jkawamata/JKCAD/raw/refs/heads/main/作例/キーボード.jkcad) ・ [スマートフォン](https://github.com/jkawamata/JKCAD/raw/refs/heads/main/作例/スマートフォン.jkcad)
-- **家具・日用品**　[台所の椅子](https://github.com/jkawamata/JKCAD/raw/refs/heads/main/作例/台所の椅子.jkcad) ・ [丸椅子](https://github.com/jkawamata/JKCAD/raw/refs/heads/main/作例/丸椅子.jkcad) ・ [本立て小説8冊](https://github.com/jkawamata/JKCAD/raw/refs/heads/main/作例/本立て小説8冊.jkcad) ・ [コーヒーカップ](https://github.com/jkawamata/JKCAD/raw/refs/heads/main/作例/コーヒーカップ.jkcad)
-- **航空機**　[零式艦上戦闘機](https://github.com/jkawamata/JKCAD/raw/refs/heads/main/作例/零式艦上戦闘機.jkcad)
+- **文房具**　[鉛筆 / Pencil](https://github.com/jkawamata/JKCAD/raw/refs/heads/main/作例/鉛筆_Pencil.jkcad) ・ [シャープペン / Mechanical Pencil](https://github.com/jkawamata/JKCAD/raw/refs/heads/main/作例/シャープペン_Mechanical-Pencil.jkcad) ・ [消しゴム / Eraser](https://github.com/jkawamata/JKCAD/raw/refs/heads/main/作例/消しゴム_Eraser.jkcad) ・ [コンパス / Compass](https://github.com/jkawamata/JKCAD/raw/refs/heads/main/作例/コンパス_Compass.jkcad) ・ [折りたたみ定規 / Folding Ruler](https://github.com/jkawamata/JKCAD/raw/refs/heads/main/作例/折りたたみ定規_Folding-Ruler.jkcad)
+- **デジタル機器**　[ノートPC / Laptop](https://github.com/jkawamata/JKCAD/raw/refs/heads/main/作例/ノートPC_Laptop.jkcad) ・ [キーボード / Keyboard](https://github.com/jkawamata/JKCAD/raw/refs/heads/main/作例/キーボード_Keyboard.jkcad) ・ [スマートフォン / Smartphone](https://github.com/jkawamata/JKCAD/raw/refs/heads/main/作例/スマートフォン_Smartphone.jkcad)
+- **家具・日用品**　[台所の椅子 / Kitchen Chair](https://github.com/jkawamata/JKCAD/raw/refs/heads/main/作例/台所の椅子_Kitchen-Chair.jkcad) ・ [丸椅子 / Round Stool](https://github.com/jkawamata/JKCAD/raw/refs/heads/main/作例/丸椅子_Round-Stool.jkcad) ・ [本立て小説8冊 / Book Stand with 8 Books](https://github.com/jkawamata/JKCAD/raw/refs/heads/main/作例/本立て小説8冊_Book-Stand-with-8-Books.jkcad) ・ [コーヒーカップ / Coffee Cup](https://github.com/jkawamata/JKCAD/raw/refs/heads/main/作例/コーヒーカップ_Coffee-Cup.jkcad)
+- **航空機**　[零式艦上戦闘機 / Zero Fighter](https://github.com/jkawamata/JKCAD/raw/refs/heads/main/作例/零式艦上戦闘機_Zero-Fighter.jkcad)
 
 ## V5.40の変更点（V5.39〜V5.40）
 
