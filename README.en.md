@@ -9,11 +9,11 @@
 
 JKCAD is a free browser-based 3D CAD application for the classroom. Sketch a profile, turn it into a solid and inspect the result from several angles. You can start without installing software or creating an account. Save the application as a single HTML file to design, edit and save projects offline.
 
-[**Launch JKCAD**](https://jkawamata.github.io/JKCAD/) · [Offline HTML](https://github.com/jkawamata/JKCAD/blob/main/JK_CAD.html) · [Official site](https://sites.google.com/view/jkcad/) · [Download all 13 sample projects (ZIP)](https://github.com/jkawamata/JKCAD/releases/download/v5.40/JKCAD_samples_JA_EN.zip)
+[**Launch JKCAD**](https://jkawamata.github.io/JKCAD/) · [Offline HTML](https://github.com/jkawamata/JKCAD/blob/main/JK_CAD.html) · [Official site](https://sites.google.com/view/jkcad/english) · [Download all 13 sample projects (ZIP)](https://github.com/jkawamata/JKCAD/releases/download/v5.40/JKCAD_samples_JA_EN.zip)
 
 ## User guides
 
-Click the JKCAD logo to open the guide in your display language. Both guides cover **V6.02** and share the same 60-page layout. Their filenames keep `V6.00` so links can stay the same across updates. For newer controls, see [Cut from a work plane](#cut-from-a-work-plane) below.
+Click the JKCAD logo to open the guide in your display language. Both guides cover **V6.06** and share the same 62-page layout. Their filenames keep `V6.00` so links can stay the same across updates. See pages 59–60 for the work plane exercises.
 
 - English · [Read online](https://jkawamata.github.io/JKCAD/docs/JKCAD_Manual_V6.00_en.html) · [Printable PDF](./docs/JKCAD_Manual_V6.00_en.pdf)
 - Japanese · [Read online](https://jkawamata.github.io/JKCAD/docs/JKCAD_Manual_V6.00.html) · [Printable PDF](./docs/JKCAD_Manual_V6.00.pdf)
