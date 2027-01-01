@@ -13,7 +13,7 @@ JKCAD is a free browser-based 3D CAD application for the classroom. Sketch a pro
 
 ## User guides
 
-Click the JKCAD logo to open the guide or official website in your display language. Both guides cover **V6.28** and share the same 62-page layout. Their filenames keep `V6.00` so links can stay the same across updates. See pages 59–60 for the work plane exercises.
+Click the JKCAD logo to open the guide or official website in your display language. Both guides cover **V6.31** and share the same 62-page layout. Their filenames keep `V6.00` so links can stay the same across updates. See pages 59–60 for the work plane exercises.
 
 - English · [Read online](https://jkawamata.github.io/JKCAD/docs/JKCAD_Manual_V6.00_en.html) · [Printable PDF](./docs/JKCAD_Manual_V6.00_en.pdf)
 - Japanese · [Read online](https://jkawamata.github.io/JKCAD/docs/JKCAD_Manual_V6.00.html) · [Printable PDF](./docs/JKCAD_Manual_V6.00.pdf)

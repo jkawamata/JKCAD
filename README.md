@@ -13,7 +13,7 @@ JKCADは、ブラウザで平面図形を描き、立体を設計できる無料
 
 ## 操作ガイド
 
-左上のJKCADロゴから、表示言語に合った操作マニュアルと公式サイトを開けます。日英とも **V6.28対応・全62ページ** で、ページ番号は共通です。ファイル名の `V6.00` はリンクを維持するための固定名です。追加平面の実習は59〜60ページです。
+左上のJKCADロゴから、表示言語に合った操作マニュアルと公式サイトを開けます。日英とも **V6.31対応・全62ページ** で、ページ番号は共通です。ファイル名の `V6.00` はリンクを維持するための固定名です。追加平面の実習は59〜60ページです。
 
 - 日本語　[操作ガイドを開く](https://jkawamata.github.io/JKCAD/docs/JKCAD_Manual_V6.00.html)　｜　[印刷用PDF（A4・62ページ）](./docs/JKCAD_Manual_V6.00.pdf)
 - English　[Open the guide](https://jkawamata.github.io/JKCAD/docs/JKCAD_Manual_V6.00_en.html)　｜　[Printable PDF (A4, 60 pages)](./docs/JKCAD_Manual_V6.00_en.pdf)
