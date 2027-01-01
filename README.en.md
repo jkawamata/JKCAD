@@ -1,4 +1,4 @@
-# JKCAD V6.06 | 3D CAD for technology education
+# JKCAD V6.08 | 3D CAD for STEAM education
 
 [日本語](./README.md)　｜　**English**
 
@@ -13,7 +13,7 @@ JKCAD is a free browser-based 3D CAD application for the classroom. Sketch a pro
 
 ## User guides
 
-Click the JKCAD logo to open the guide in your display language. Both guides cover **V6.06** and share the same 62-page layout. Their filenames keep `V6.00` so links can stay the same across updates. See pages 59–60 for the work plane exercises.
+Click the JKCAD logo to open the guide or official website in your display language. Both guides cover **V6.08** and share the same 62-page layout. Their filenames keep `V6.00` so links can stay the same across updates. See pages 59–60 for the work plane exercises.
 
 - English · [Read online](https://jkawamata.github.io/JKCAD/docs/JKCAD_Manual_V6.00_en.html) · [Printable PDF](./docs/JKCAD_Manual_V6.00_en.pdf)
 - Japanese · [Read online](https://jkawamata.github.io/JKCAD/docs/JKCAD_Manual_V6.00.html) · [Printable PDF](./docs/JKCAD_Manual_V6.00.pdf)
@@ -55,7 +55,7 @@ Try cutting matching holes through two plates separated by a gap. The front plat
 4. **Draw and cut.** Choose **Sketch here**, draw a circle and select **Cut**. **Through all** cuts on both sides of a work plane. For a one-sided cut, turn it off and enter a depth. A negative depth reverses the direction.
 5. **Check four views.** Confirm the preview once the hole passes through the intended visible bodies. Hidden bodies are excluded from the through-depth calculation as well as the cut.
 
-**In V6.06 the work plane turns off when you confirm an extrusion or cut, or finish sketching.** To keep a draft and choose another plane, click **Work plane** while sketching.
+**The work plane turns off when you confirm an extrusion or cut, or finish sketching.** To keep a draft and choose another plane, click **Work plane** while sketching.
 
 ## 13 sample projects
 
@@ -184,6 +184,11 @@ Individual checks can be run with `node tests/NAME.cjs`.
 </details>
 
 ## V6 release history
+
+### Logo and official website in V6.07–V6.08
+
+- **V6.08**　The English logo now reads “For STEAM Education”.
+- **V6.07**　Click the JKCAD logo, then choose **Official website** to open the site in your display language.
 
 ### Work planes in V6.03–V6.06
 
