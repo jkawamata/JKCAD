@@ -1,4 +1,4 @@
-# JKCAD V6.31 | 3D CAD for STEAM education
+# JKCAD V6.32 | 3D CAD for STEAM education
 
 [日本語](./README.md)　｜　**English**
 
@@ -13,7 +13,7 @@ JKCAD is a free browser-based 3D CAD application for the classroom. Sketch a pro
 
 ## User guides
 
-Click the JKCAD logo to open the guide or official website in your display language. Both guides cover **V6.31** and share the same 62-page layout. Their filenames keep `V6.00` so links can stay the same across updates. See pages 59–60 for the work plane exercises.
+Click the JKCAD logo to open the guide or official website in your display language. Both guides cover **V6.32** and share the same 62-page layout. Their filenames keep `V6.00` so links can stay the same across updates. See pages 59–60 for the work plane exercises.
 
 - English · [Read online](https://jkawamata.github.io/JKCAD/docs/JKCAD_Manual_V6.00_en.html) · [Printable PDF](./docs/JKCAD_Manual_V6.00_en.pdf)
 - Japanese · [Read online](https://jkawamata.github.io/JKCAD/docs/JKCAD_Manual_V6.00.html) · [Printable PDF](./docs/JKCAD_Manual_V6.00.pdf)
@@ -46,7 +46,11 @@ Touch and pen input hide Shift and Space hints. External keyboards still work. S
 
 The upper-left buttons are **Full screen, Files, Export and Exit**, from top to bottom. If you exit in full screen, JKCAD asks whether to use it again at the next launch.
 
-Select the power icon. If changes are pending, choose **Save and exit**, **Exit without saving** or **Cancel**. If your browser downloads a copy, check that it finished before exiting. Close the tab manually if it stays open. Exit without saving leaves browser recovery data in place.
+Select the **Exit JKCAD icon**. If you have unsaved changes, choose **Save and exit**, **Exit without saving** or **Cancel**. If the browser downloads a copy, wait for the download to finish before choosing **Exit**.
+
+If the tab stays open, JKCAD leaves full screen and replaces the drawing area with “JKCAD has closed.” Select **Restart JKCAD** to work in the same tab again.
+
+**On shared devices**, even **Exit without saving** leaves recovery data in the browser. To keep your work from reopening for the next person, save your .jkcad file and choose **New** in the Files menu before exiting.
 
 ## Make your first nameplate
 
@@ -199,8 +203,9 @@ Individual checks can be run with `node tests/NAME.cjs`.
 
 ## V6 release history
 
-### V6.29–V6.31 updates
+### V6.29–V6.32 updates
 
+- **V6.32 · Exit and restart** — If the browser keeps the tab open, JKCAD closes the editor and offers a restart button.
 - **V6.31 · Device fonts** — Choose **Text → Add device fonts** and allow access if prompted. Open the font menu and choose a family under **Device fonts**. Browsers without font listing support check a shortlist of common fonts. The six standard choices remain available even if you decline access.
 - **V6.30 · View controls while moving a body** — Between drags, use the view cube to change the viewing angle without losing your selection or offsets. Zoom with +/−, the mouse wheel or a pinch. Pan with a right-button drag or a two-finger drag.
 - **V6.29 · Fillet radius** — Each session starts at 1 mm. JKCAD reuses the last confirmed radius until you reopen the app.
