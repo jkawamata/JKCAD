@@ -1,4 +1,4 @@
-# JKCAD V6.28 | 3D CAD for STEAM education
+# JKCAD V6.31 | 3D CAD for STEAM education
 
 [日本語](./README.md)　｜　**English**
 
@@ -198,6 +198,12 @@ Individual checks can be run with `node tests/NAME.cjs`.
 </details>
 
 ## V6 release history
+
+### V6.29–V6.31 updates
+
+- **V6.31 · Device fonts** — Choose **Text → Add device fonts** and allow access if prompted. Open the font menu and choose a family under **Device fonts**. Browsers without font listing support check a shortlist of common fonts. The six standard choices remain available even if you decline access.
+- **V6.30 · View controls while moving a body** — Between drags, use the view cube to change the viewing angle without losing your selection or offsets. Zoom with +/−, the mouse wheel or a pinch. Pan with a right-button drag or a two-finger drag.
+- **V6.29 · Fillet radius** — Each session starts at 1 mm. JKCAD reuses the last confirmed radius until you reopen the app.
 
 ### V6.09–V6.28 interaction updates
 
