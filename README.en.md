@@ -1,4 +1,4 @@
-# JKCAD V6.08 | 3D CAD for STEAM education
+# JKCAD V6.28 | 3D CAD for STEAM education
 
 [日本語](./README.md)　｜　**English**
 
@@ -13,7 +13,7 @@ JKCAD is a free browser-based 3D CAD application for the classroom. Sketch a pro
 
 ## User guides
 
-Click the JKCAD logo to open the guide or official website in your display language. Both guides cover **V6.08** and share the same 62-page layout. Their filenames keep `V6.00` so links can stay the same across updates. See pages 59–60 for the work plane exercises.
+Click the JKCAD logo to open the guide or official website in your display language. Both guides cover **V6.28** and share the same 62-page layout. Their filenames keep `V6.00` so links can stay the same across updates. See pages 59–60 for the work plane exercises.
 
 - English · [Read online](https://jkawamata.github.io/JKCAD/docs/JKCAD_Manual_V6.00_en.html) · [Printable PDF](./docs/JKCAD_Manual_V6.00_en.pdf)
 - Japanese · [Read online](https://jkawamata.github.io/JKCAD/docs/JKCAD_Manual_V6.00.html) · [Printable PDF](./docs/JKCAD_Manual_V6.00.pdf)
@@ -33,6 +33,20 @@ Save the guide and sample projects before an offline lesson. The HTML guides inc
 3. Click the logo at the upper left to find the guide and **Privacy & license**.
 
 Choose **Auto**, **日本語** or **English** below the logo. Auto uses the first supported language in your browser’s preference list and falls back to English. The browser remembers your choice when local storage is available. Changing the interface language leaves project names and text in your sketches unchanged.
+
+## Draw with touch or a pen
+
+1. **Sketch a shape.** Tap opposite corners of a rectangle. Use **Confirm** or **Cancel** at the lower right. Drag the title to move the panel out of the way.
+2. **Set dimensions.** Tap a number field with a finger or pen to open the movable keypad. Watch the value change in the field. For a square, enter the same value for both sides. With a mouse, click the field and type on your keyboard.
+3. **Enclose a region.** Draw a freehand stroke between two points on an ellipse. The stroke ignores the grid. Release at the orange snap marker, then select the shaded region to extrude it.
+
+Touch and pen input hide Shift and Space hints. External keyboards still work. See pages 32 and 44 of the user guide.
+
+## Full screen and exit
+
+The upper-left buttons are **Full screen, Files, Export and Exit**, from top to bottom. If you exit in full screen, JKCAD asks whether to use it again at the next launch.
+
+Select the power icon. If changes are pending, choose **Save and exit**, **Exit without saving** or **Cancel**. If your browser downloads a copy, check that it finished before exiting. Close the tab manually if it stays open. Exit without saving leaves browser recovery data in place.
 
 ## Make your first nameplate
 
@@ -184,6 +198,12 @@ Individual checks can be run with `node tests/NAME.cjs`.
 </details>
 
 ## V6 release history
+
+### V6.09–V6.28 interaction updates
+
+- Full screen moved above Files. JKCAD offers to save changes on exit and to reopen in full screen when applicable.
+- Sketches gained Confirm and Cancel controls, a touch and pen keypad, and smoother freehand endpoint snapping. Regions enclosed by strokes and shapes now appear even in sketches containing text.
+- Cycle ground visibility and dimension detail with one button each. Press the wireframe button again to toggle hidden lines.
 
 ### Logo and official website in V6.07–V6.08
 
