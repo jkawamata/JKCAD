@@ -1933,7 +1933,7 @@ const uiLocale=(()=>{
    '軸まわりに回転':' · Rotate about axis','軸方向に移動':' · Move along axis',
    'の中心をドラッグして相手の十字に合わせます':' · Drag center onto other crosshair',
    'mm　左クリックで作図　右クリックまたはOption / Alt＋クリックで編集':'mm · Left-click to draw · Right-click or Option / Alt-click to edit',
-   "確定":"Confirm","この形状は複雑なため変更できません。":"This shape is too complex to change.","寸法を変更するボディまたはグループを1つだけ選択してください。":"Select just one body or group to change its dimensions.","一部の丸穴の直径を維持できません。該当する部品では穴も一緒に拡大縮小され、楕円になることがあります。寸法を変更しますか？":"Some hole diameters cannot be preserved. Holes in the affected parts will scale with them and may become elliptical. Change dimensions?","斜めに回転した文字は、回転を戻してから寸法を変更してください。":"Undo the slanted rotation of the text before resizing it.","0.1〜100000 mm の数値を入力してください。":"Enter a value from 0.1 to 100000 mm.","穴が外形や他の形状と干渉するため、変更できません。":"The hole would meet the outline or another feature.","0.1〜100000 mm の直径を入力してください。":"Enter a diameter from 0.1 to 100000 mm.","この形状は、この方向の寸法を変更できません。":"This shape cannot be resized in this direction.","形状に矛盾が生じるため、この寸法にはできません。":"This size would make the shape inconsistent.","寸法を変更するボディを1つだけ選択してください。":"Select just one body to change its dimensions.","他のボディと衝突するため、寸法を変更できません。":"Cannot resize: the body would collide with another body.","グランド → ∞グランド":"Ground → Infinite ground","∞グランド → グランドなし":"Infinite ground → No ground","グランドなし → グランド":"No ground → Ground","グランド（面のスケッチ中は非表示）":"Ground hidden while sketching on a face","決定 ↵":"Done ↵","数値入力":"Numeric keypad",...packs.en.messages,...packs[lang].messages};
+   "確定":"Confirm","寸法を変更するボディを、クリックして1つ選んでください。":"Click one body to choose what to resize.","この形状は複雑なため変更できません。":"This shape is too complex to change.","一部の丸穴の直径を維持できません。該当する部品では穴も一緒に拡大縮小され、楕円になることがあります。寸法を変更しますか？":"Some hole diameters cannot be preserved. Holes in the affected parts will scale with them and may become elliptical. Change dimensions?","斜めに回転した文字は、回転を戻してから寸法を変更してください。":"Undo the slanted rotation of the text before resizing it.","0.1〜100000 mm の数値を入力してください。":"Enter a value from 0.1 to 100000 mm.","穴が外形や他の形状と干渉するため、変更できません。":"The hole would meet the outline or another feature.","0.1〜100000 mm の直径を入力してください。":"Enter a diameter from 0.1 to 100000 mm.","この形状は、この方向の寸法を変更できません。":"This shape cannot be resized in this direction.","形状に矛盾が生じるため、この寸法にはできません。":"This size would make the shape inconsistent.","寸法を変更するボディを1つだけ選択してください。":"Select just one body to change its dimensions.","他のボディと衝突するため、寸法を変更できません。":"Cannot resize: the body would collide with another body.","グランド → ∞グランド":"Ground → Infinite ground","∞グランド → グランドなし":"Infinite ground → No ground","グランドなし → グランド":"No ground → Ground","グランド（面のスケッチ中は非表示）":"Ground hidden while sketching on a face","決定 ↵":"Done ↵","数値入力":"Numeric keypad",...packs.en.messages,...packs[lang].messages};
   patterns=[...(lang==='en'?[]:packs[lang].patterns||[]),...packs.en.patterns].map(([p,f])=>[new RegExp('^'+p+'$'),f]);
   const escape=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
   token=new RegExp(Object.keys(dictionary).sort((a,b)=>b.length-a.length).map(escape).join('|'),'g');
@@ -3053,9 +3053,21 @@ function fitControlDock(){
 }
 // Keep rulersOn as the saved view flag for compatibility with existing projects.
 let drawingDimensions=null;
-function partDimensions(){
+// A selected face, edge or vertex also chooses its body when only one is involved.
+function dimensionTargets(){
+ if(!picked.size)return null;
+ if(pickKind==='body')return picked;
+ const faces=[...picked].flatMap(item=>pickKind==='face'?[item]:
+  pickKind==='edge'?item.segments.flatMap(seg=>seg.faces):
+  pickKind==='vertex'?item.links.flatMap(seg=>seg.faces):[]);
+ const ids=new Set(expandBodies([...new Set(faces.map(f=>f.owner))]));
+ const groups=new Set([...ids].map(id=>bodyBundles.get(id)));
+ return ids.size===1||ids.size>1&&groups.size===1&&groups.values().next().value?ids:null
+}
+// focus: on screen, follow a selected face, edge or vertex to its body.
+function partDimensions(focus=false){
  if(stage!=='body'||!stock.length)return null;
- const ids=pickKind==='body'&&picked.size?picked:null;
+ const ids=focus?dimensionTargets():pickKind==='body'&&picked.size?picked:null;
  const key=ids?[...ids].join(','):'';
  if(drawingDimensions?.stock===stock&&drawingDimensions.mesh===mesh&&drawingDimensions.key===key)return drawingDimensions;
  const source=edgePreview&&mesh?.parts?mesh.parts:stock;
@@ -3108,7 +3120,7 @@ function dimensionStations(data){
 function drawRulers(){
  if(!rulersOn||stage!=='body'){drawingDimensions=null;return}
  if(anim||measuring||rotationOpen()||bodyChoice||faceTilt)return;
- const data=partDimensions();
+ const data=partDimensions(true);
  if(data)paintPartDimensions(g,data,project,activePane||{x:0,y:0,w,h:t},1,activePane?.i)
 }
 // All distances are model millimetres. Projection only positions lines and labels.
@@ -18933,6 +18945,12 @@ function shellVolume(parts){
  for(const {v} of parts)for(let i=2;i<v.length;i++)sum+=dp(sub(v[0],o),vec(sub(v[i-1],o),sub(v[i],o)));
  return sum/6
 }
+const chooseResizeTarget='寸法を変更するボディを、クリックして1つ選んでください。';
+// The overall size of several unrelated bodies cannot be edited.
+function oneTarget(parts){
+ const ids=new Set(parts.map(p=>p.face.owner)),groups=new Set([...ids].map(id=>bodyBundles.get(id)));
+ return ids.size===1||groups.size===1&&!!groups.values().next().value
+}
 const unsupportedShape='この形状は複雑なため変更できません。';
 const holeConflict='穴が外形や他の形状と干渉するため、変更できません。';
 const sameVolume=(a,b)=>Math.abs(a-b)<Math.max(.02,Math.abs(b)*1e-6);
@@ -19155,14 +19173,14 @@ function boxLike(own,data,holes){
  }))
 }
 function resizeDimension(axis,value){
- const data=partDimensions();
+ const data=partDimensions(true);
  if(!data)return;
  if(!Number.isFinite(value)||value<.01||value>100000)throw Error('0.01〜100000 mm の数値を入力してください。');
  if(Math.abs(value-data.size[axis])<.0005)return;
  // One body, or the members of one group, are resized together.
- const ids=new Set(data.parts.map(p=>p.face.owner)),groups=new Set([...ids].map(id=>bodyBundles.get(id)));
- if(ids.size>1&&(groups.size!==1||!groups.values().next().value))
-  throw Error('寸法を変更するボディまたはグループを1つだけ選択してください。');
+ if(!oneTarget(data.parts))throw Error(chooseResizeTarget);
+ // Hidden members of a group are resized with the shown ones.
+ const ids=new Set(expandBodies(data.parts.map(p=>p.face.owner)));
  const own=stock.filter(p=>ids.has(p.face.owner));
  const {low,high}=data,datum=axis===2?high[axis]:low[axis];
  // Reserve the local stretch operation for a single native solid.
@@ -19401,7 +19419,12 @@ c.addEventListener('pointerdown',e=>{
  e.preventDefault();e.stopImmediatePropagation();
  const second=dimensionTap&&dimensionTap.key===hit.key&&e.timeStamp-dimensionTap.time<500;
  dimensionTap=second?null:{key:hit.key,time:e.timeStamp};
- if(second)openDimensionEditor(hit,isIPad||e.pointerType==='touch'||e.pointerType==='pen')
+ if(!second)return;
+ if(hit.key.startsWith('size')&&!hit.sketch){
+  const data=partDimensions(true);
+  if(data&&!oneTarget(data.parts)){tell(chooseResizeTarget);return}
+ }
+ openDimensionEditor(hit,isIPad||e.pointerType==='touch'||e.pointerType==='pen')
 },true);
 c.addEventListener('dblclick',e=>{
  if(canEditDimension()&&dimensionHit(...point(e)))e.stopImmediatePropagation()
