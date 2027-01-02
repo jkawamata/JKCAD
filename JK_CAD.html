@@ -19231,6 +19231,18 @@ function boxLike(own,data,holes){
   return area>=.6*data.size[(axis+1)%3]*data.size[(axis+2)%3]
  }))
 }
+// One body grows from its low side (the high side on internal axis 2, -Y).
+// Several bodies grow from the centre of their common extent on each axis.
+// Returns the new coordinate of x, and never sinks several bodies into the ground.
+function scaleAlong(own,axis,k,{low,high},several){
+ const datum=several?(low[axis]+high[axis])/2:axis===2?high[axis]:low[axis];
+ let lift=0;
+ if(several&&axis===1){
+  const bottom=lowestZ(own);
+  lift=Math.max(0,Math.min(0,bottom)-(datum+(bottom-datum)*k))
+ }
+ return x=>datum+(x-datum)*k+lift
+}
 function resizeDimension(axis,value){
  const data=partDimensions();
  if(!data)return;
@@ -19240,7 +19252,6 @@ function resizeDimension(axis,value){
  // Several bodies are resized together as if grouped. Hidden members of a group follow.
  const ids=new Set(expandBodies(data.parts.map(p=>p.face.owner)));
  const own=stock.filter(p=>ids.has(p.face.owner));
- const {low,high}=data,datum=axis===2?high[axis]:low[axis];
  // Reserve the local stretch operation for a single native solid.
  const simple=ids.size===1&&!own.some(p=>p.face.letterWall||p.face.imported);
  const holes=simple?findHoles(own):[];
@@ -19253,8 +19264,8 @@ function resizeDimension(axis,value){
    return
   }catch(e){if(e.message!==unsupportedShape)throw e}
  }
- const k=value/data.size[axis];
- const point=v=>v.map((x,i)=>i===axis?datum+(x-datum)*k:x);
+ const k=value/data.size[axis],move=scaleAlong(own,axis,k,data,ids.size>1);
+ const point=v=>v.map((x,i)=>i===axis?move(x):x);
  const normal=n=>n.map((x,i)=>i===axis?x/k:x);
  const scaled=solid=>reshape(solid,point,normal);
  // Use the group datum for every member, but rebuild holes in their own solid.
@@ -19447,12 +19458,12 @@ function editMeasure(change,value){
  if(!data)return;
  if(change.kind==='slope'){
   const {a,b,owner}=change,d=sub(b,a),k=value/len(d),ids=new Set(expandBodies([owner]));
-  const own=stock.filter(p=>ids.has(p.face.owner)),{mid,size}=bounds(own.flatMap(p=>p.v)),axes=d.map(x=>Math.abs(x)>eps);
+  const own=stock.filter(p=>ids.has(p.face.owner)),box=bounds(own.flatMap(p=>p.v));
   if(Math.abs(k-1)<1e-7)return;
-  // The datum is the low side, and the high side on internal axis 2 (-Y).
-  const datum=mid.map((x,i)=>x+(i===2?size[i]:-size[i])/2);
-  const point=v=>v.map((x,i)=>axes[i]?datum[i]+(x-datum[i])*k:x);
-  commitBody(ids,reshape(own,point,n=>n.map((x,i)=>axes[i]?x/k:x)),false);
+  const low=sub(box.mid,mul(box.size,.5)),high=add(box.mid,mul(box.size,.5));
+  const moves=d.map((x,i)=>Math.abs(x)>eps?scaleAlong(own,i,k,{low,high},ids.size>1):null);
+  const point=v=>v.map((x,i)=>moves[i]?moves[i](x):x);
+  commitBody(ids,reshape(own,point,n=>n.map((x,i)=>moves[i]?x/k:x)),false);
   return
  }
  const {axis,from,to}=change,next=from+(Math.sign(to-from)||1)*value;
