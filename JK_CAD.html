@@ -19232,14 +19232,15 @@ function boxLike(own,data,holes){
  }))
 }
 // One body grows from its low side (the high side on internal axis 2, -Y).
-// Several bodies grow from the centre of their common extent on each axis.
-// Returns the new coordinate of x, and never sinks several bodies into the ground.
+// Several bodies grow from the centre of their common extent on each axis, but
+// from their base in height when they stand on the ground, and never sink below it.
+// Returns the new coordinate of x.
 function scaleAlong(own,axis,k,{low,high},several){
- const datum=several?(low[axis]+high[axis])/2:axis===2?high[axis]:low[axis];
- let lift=0;
+ let datum=several?(low[axis]+high[axis])/2:axis===2?high[axis]:low[axis],lift=0;
  if(several&&axis===1){
   const bottom=lowestZ(own);
-  lift=Math.max(0,Math.min(0,bottom)-(datum+(bottom-datum)*k))
+  if(Math.abs(bottom)<1e-4)datum=bottom;
+  else lift=Math.max(0,Math.min(0,bottom)-(datum+(bottom-datum)*k))
  }
  return x=>datum+(x-datum)*k+lift
 }
