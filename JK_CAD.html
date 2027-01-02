@@ -1933,7 +1933,7 @@ const uiLocale=(()=>{
    '軸まわりに回転':' · Rotate about axis','軸方向に移動':' · Move along axis',
    'の中心をドラッグして相手の十字に合わせます':' · Drag center onto other crosshair',
    'mm　左クリックで作図　右クリックまたはOption / Alt＋クリックで編集':'mm · Left-click to draw · Right-click or Option / Alt-click to edit',
-   "確定":"Confirm","この形状は複雑なため変更できません。":"This shape is too complex to change.","寸法を変更するボディまたはグループを1つだけ選択してください。":"Select just one body or group to change its dimensions.","一部の丸穴の直径を維持できません。該当する部品では穴も一緒に拡大縮小され、楕円になることがあります。寸法を変更しますか？":"Some hole diameters cannot be preserved. Holes in the affected parts will scale with them and may become elliptical. Change dimensions?","斜めに回転した文字は、回転を戻してから寸法を変更してください。":"Undo the slanted rotation of the text before resizing it.","0.1〜100000 mm の数値を入力してください。":"Enter a value from 0.1 to 100000 mm.","穴が外形や他の形状と干渉するため、変更できません。":"The hole would meet the outline or another feature.","0.1〜100000 mm の直径を入力してください。":"Enter a diameter from 0.1 to 100000 mm.","この形状は、この方向の寸法を変更できません。":"This shape cannot be resized in this direction.","形状に矛盾が生じるため、この寸法にはできません。":"This size would make the shape inconsistent.","寸法を変更するボディを1つだけ選択してください。":"Select just one body to change its dimensions.","他のボディと衝突するため、寸法を変更できません。":"Cannot resize: the body would collide with another body.","グランド → ∞グランド":"Ground → Infinite ground","∞グランド → グランドなし":"Infinite ground → No ground","グランドなし → グランド":"No ground → Ground","グランド（面のスケッチ中は非表示）":"Ground hidden while sketching on a face","決定 ↵":"Done ↵","数値入力":"Numeric keypad",...packs.en.messages,...packs[lang].messages};
+   "確定":"Confirm","面取り・フィレット・斜面に接しているため、この寸法は変更できません。":"This face touches a chamfer, fillet or slope, so the value cannot be changed.","他の形状と干渉するため、この寸法にはできません。":"This value would interfere with other geometry.","この寸法は変更できません。":"This value cannot be changed.","この形状は複雑なため変更できません。":"This shape is too complex to change.","一部の丸穴の直径を維持できません。該当する部品では穴も一緒に拡大縮小され、楕円になることがあります。寸法を変更しますか？":"Some hole diameters cannot be preserved. Holes in the affected parts will scale with them and may become elliptical. Change dimensions?","斜めに回転した文字は、回転を戻してから寸法を変更してください。":"Undo the slanted rotation of the text before resizing it.","0.1〜100000 mm の数値を入力してください。":"Enter a value from 0.1 to 100000 mm.","穴が外形や他の形状と干渉するため、変更できません。":"The hole would meet the outline or another feature.","0.1〜100000 mm の直径を入力してください。":"Enter a diameter from 0.1 to 100000 mm.","この形状は、この方向の寸法を変更できません。":"This shape cannot be resized in this direction.","形状に矛盾が生じるため、この寸法にはできません。":"This size would make the shape inconsistent.","寸法を変更するボディを1つだけ選択してください。":"Select just one body to change its dimensions.","他のボディと衝突するため、寸法を変更できません。":"Cannot resize: the body would collide with another body.","グランド → ∞グランド":"Ground → Infinite ground","∞グランド → グランドなし":"Infinite ground → No ground","グランドなし → グランド":"No ground → Ground","グランド（面のスケッチ中は非表示）":"Ground hidden while sketching on a face","決定 ↵":"Done ↵","数値入力":"Numeric keypad",...packs.en.messages,...packs[lang].messages};
   patterns=[...(lang==='en'?[]:packs[lang].patterns||[]),...packs.en.patterns].map(([p,f])=>[new RegExp('^'+p+'$'),f]);
   const escape=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
   token=new RegExp(Object.keys(dictionary).sort((a,b)=>b.length-a.length).map(escape).join('|'),'g');
@@ -3140,7 +3140,7 @@ function paintPartDimensions(ctx,data,map,area,k,pane){
   }
  }
  // Pick a supporting edge on the projected bounding box, outside the silhouette.
- function dimension(axis,value,detail=false,target=null,hole=null){
+ function dimension(axis,value,detail=false,target=null,hole=null,change=null){
   const bit=1<<axis,d=sub(pts[bit],pts[0]),length=len(d);
   if(size[axis]<=eps||length<4*k||value<.0005)return;
   const u=unit(d),normal=[-u[1],u[0]],color=detail?accent:ink;
@@ -3160,10 +3160,12 @@ function paintPartDimensions(ctx,data,map,area,k,pane){
    const pos=label(text,[...(short?[]:[m]),add(m,mul(n,15*k)),add(b,mul(u,space/2)),sub(a,mul(u,space/2))],color);
    if(!pos)continue;
    // Overall sizes and hole positions drawn on screen can be edited.
-   if(ctx===g&&(!detail||hole)){
+   if(ctx===g&&(!detail||hole||change)){
     const place={x:pos[0],y:pos[1],w:ctx.measureText(trUI(text)).width+10*k,h:19*k,axis,value};
     const found=hole&&holesOf(data).find(h=>h.walls.some(p=>p.face.cylinder===hole.cylinder));
-    if(!hole)dimensionHits.push({...place,key:'size'+axis});
+    if(change)dimensionHits.push({...place,key:change.kind+axis+':'+change.to,change,
+     fields:[{key:'value',label:'XZY'[axis],value}]});
+    else if(!hole)dimensionHits.push({...place,key:'size'+axis});
     else if(found)dimensionHits.push({...place,key:'position'+count+axis,hole:found,owner:found.owner,
      fields:[{key:'position'+axis,label:'XZY'[axis],value}]})
    }
@@ -3180,7 +3182,7 @@ function paintPartDimensions(ctx,data,map,area,k,pane){
  const axes=pane==null?[0,2,1]:pane===0?[0,2]:pane===2?[1]:[2];
  for(const axis of axes)dimension(axis,size[axis]);
  const centres=[[],[],[]];
- if(!detailedDimensions&&step!=null&&(pane===2||pane==null))dimension(1,step-low[1],true);
+ if(!detailedDimensions&&step!=null&&(pane===2||pane==null))dimension(1,step-low[1],true,null,null,{kind:'level',axis:1,from:low[1],to:step});
  let count=0;
  for(const ref of circles){
   const [a,b]=ref.line.map(map);
@@ -3220,7 +3222,8 @@ function paintPartDimensions(ctx,data,map,area,k,pane){
    for(const axis of [0,2]){
     const offset=axis===2?data.high[2]-v[2]:v[axis]-low[axis];
     if(offset<=eps||offset>=size[axis]-eps||Math.abs(offset-size[axis]/2)<eps&&!ref.hole)continue;
-    dimension(axis,offset,true,p,ref.hole?ref:null);
+    dimension(axis,offset,true,p,ref.hole?ref:null,
+     ref.hole?null:{kind:'centre',axis,from:axis===2?data.high[2]:low[axis],to:v[axis],cylinders:[ref.cylinder]});
    }
   }
   if(!detailedDimensions&&++count===2)break
@@ -3243,7 +3246,7 @@ function paintPartDimensions(ctx,data,map,area,k,pane){
   }
  }
  // Separate consecutive measurements from the overall dimensions.
- function chain(axis,items,tier){
+ function chain(axis,items,tier,kind){
   const bit=1<<axis,d=sub(pts[bit],pts[0]),length=len(d);
   if(size[axis]<=eps||length<12*k)return;
   const u=unit(d),normal=[-u[1],u[0]];
@@ -3275,6 +3278,14 @@ function paintPartDimensions(ctx,data,map,area,k,pane){
    const pos=label(text,positions,accent);
    if(!pos)continue;
    marks.add(left);marks.add(right);
+   if(ctx===g){
+    // Move the end away from the datum, but keep the overall size if possible.
+    const outer=x=>Math.abs(x-low[axis])<.0005||Math.abs(x-data.high[axis])<.0005;
+    let [from,to]=axis===2?[right.value,left.value]:[left.value,right.value];
+    if(outer(to)&&!outer(from))[from,to]=[to,from];
+    dimensionHits.push({x:pos[0],y:pos[1],w:ctx.measureText(trUI(text)).width+10*k,h:19*k,axis,value:+text,
+     key:kind+axis+':'+i+':'+to,change:{kind,axis,from,to},fields:[{key:'value',label:'XZY'[axis],value:+text}]})
+   }
    line(a,b,accent);
    if(span>=18*k){arrow(a,u,accent);arrow(b,mul(u,-1),accent)}
    else for(const p of [a,b])line(sub(p,[3*k,-3*k]),add(p,[3*k,-3*k]),accent);
@@ -3293,8 +3304,8 @@ function paintPartDimensions(ctx,data,map,area,k,pane){
   const visible=pane==null?[0,2,1]:pane===0?[0,2]:pane===2?[0,1]:[2,1];
   const stations=dimensionStations(data);
   for(const axis of visible){
-   chain(axis,stations[axis],0);
-   chain(axis,centres[axis],stations[axis].length>0?1:0)
+   chain(axis,stations[axis],0,'level');
+   chain(axis,centres[axis],stations[axis].length>0?1:0,'centre')
   }
   // Annotate inclined straight edges with true lengths, not screen projections.
   if(!data.slopes){
@@ -3327,6 +3338,12 @@ function paintPartDimensions(ctx,data,map,area,k,pane){
    const pos=label(number(edge.length),[19,-19,43,-43].map(gap=>add(mid,mul(n,sign*gap*k))),accent);
    if(!pos)continue;
    const delta=sub(pos,mid),left=add(start,delta),right=add(end,delta);
+   if(ctx===g){
+    const value=+number(edge.length);
+    dimensionHits.push({x:pos[0],y:pos[1],w:ctx.measureText(trUI(value+'')).width+10*k,h:19*k,value,
+     key:'slope'+key,change:{kind:'slope',a:edge.a,b:edge.b,owner:edge.faces[0].owner},
+     fields:[{key:'value',label:'長さ',value}]})
+   }
    line(start,left,accent,.8);line(end,right,accent,.8);line(left,right,accent);
    arrow(left,u,accent);arrow(right,mul(u,-1),accent)
   }
@@ -18994,15 +19011,69 @@ function findHoles(own){
    });
    if(!closed||edges.some(e=>!e.used))continue;
    const radius=Math.hypot(...ring[0]);
-   holes.push({f,ring,low,high,walls:group,radius,
+   const ends=[-1,1].map(side=>endPlane(f,ring,group,side));
+   holes.push({f,ring,low,high,ends,walls:group,radius,
     circle:ring.length>=16&&ring.every(x=>Math.abs(Math.hypot(...x)-radius)<2e-4)})
   }
  }
  return holes
 }
+// An end of a hole may be slanted. Fit one plane through its rim.
+function endPlane(f,ring,walls,side){
+ const rim=ring.map(()=>-Infinity);
+ for(const {v} of walls)for(const x of v){
+  const q=uv(f,x),i=ring.findIndex(r=>Math.hypot(r[0]-q[0],r[1]-q[1])<3e-4);
+  if(i>=0)rim[i]=Math.max(rim[i],side*dp(x,f.n))
+ }
+ if(rim.some(h=>h===-Infinity))return null;
+ const point=i=>at(f,ring[i],side*rim[i]),o=point(0),third=Math.floor(ring.length/3)||1;
+ let n=vec(sub(point(third),o),sub(point(Math.min(2*third,ring.length-1)),o));
+ if(len(n)<1e-9)return null;
+ n=unit(n);
+ return ring.every((_,i)=>Math.abs(dp(sub(point(i),o),n))<2e-3)?{o,n}:null
+}
+// Where the line through q along the axis meets the plane.
+const endHeight=(f,end,q)=>dp(q,f.n)+dp(end.n,sub(end.o,q))/dp(end.n,f.n);
+function ringCentre(ring){
+ let area=0,x=0,y=0;
+ ring.forEach((a,i)=>{
+  const b=ring[(i+1)%ring.length],k=a[0]*b[1]-b[0]*a[1];
+  area+=k;x+=(a[0]+b[0])*k;y+=(a[1]+b[1])*k
+ });
+ return [x/(3*area),y/(3*area)]
+}
+// A prism along the hole whose two ends follow the end planes.
+function boreSolid(f,ring,ends,extend=[0,0]){
+ if(!ends[0]||!ends[1])throw Error(unsupportedShape);
+ const base=v=>sub(v,mul(f.n,dp(v,f.n)));
+ const height=(q,top)=>endHeight(f,ends[top],q)+(top?extend[1]:-extend[0]);
+ for(const r of ring){
+  const q=base(at(f,r));
+  if(height(q,1)-height(q,0)<.01)throw Error(holeConflict)
+ }
+ let tool;
+ try{tool=prism(f,ring,0,1,ring.length>=16)}catch{throw Error(unsupportedShape)}
+ const faces=new Map();
+ return tool.map(p=>{
+  const top=v=>dp(sub(v,f.o),f.n)>.5?1:0;
+  const v=p.v.map(x=>{const q=base(x);return add(q,mul(f.n,height(q,top(x))))});
+  let face=p.face;
+  if(Math.abs(dp(face.n,f.n))>.5){
+   if(!faces.has(face)){
+    const side=top(p.v[0]),m=ends[side].n,sign=(dp(m,f.n)>0)===!!side?1:-1;
+    faces.set(face,{...face,...frame(mul(m,sign),v[0])})
+   }
+   face=faces.get(face)
+  }
+  return {...p,v,face}
+ })
+}
+function boreVolume(f,ring,ends){
+ const q=at(f,ringCentre(ring));
+ return ringArea(ring)*(endHeight(f,ends[1],q)-endHeight(f,ends[0],q))
+}
 function fillHole(solid,h,owner){
- let plug;
- try{plug=prism(h.f,h.ring,h.low,h.high,h.circle)}catch{throw Error(unsupportedShape)}
+ const plug=boreSolid(h.f,h.ring,h.ends);
  for(const p of plug)p.face.owner=owner;
  const faces=new Set(solid.map(p=>p.face));
  const joined=cleanJoinedShell(unionShell(solid,plug),unsupportedShape);
@@ -19014,27 +19085,27 @@ function fillHole(solid,h,owner){
   if(joinSources.has(p))joinSources.set(patch,joinSources.get(p));
   return patch
  });
- if(!sameVolume(shellVolume(filled)-shellVolume(solid),ringArea(h.ring)*(h.high-h.low)))throw Error(unsupportedShape);
+ if(!sameVolume(shellVolume(filled)-shellVolume(solid),boreVolume(h.f,h.ring,h.ends)))throw Error(unsupportedShape);
  return filled
 }
 // An end is closed when a flat face of the body covers the centre there.
-function closedEnd(own,h,level){
- const f=h.f,walls=new Set(h.walls);
+function closedEnd(own,h,side){
+ const f=h.f,walls=new Set(h.walls),end=h.ends[side];
+ if(!end||Math.abs(dp(end.n,f.n))<1-1e-9)return false;
+ const level=endHeight(f,end,f.o);
  return own.some(p=>{
   if(walls.has(p)||Math.abs(Math.abs(dp(p.face.n,f.n))-1)>1e-6||Math.abs(dp(p.v[0],f.n)-level)>1e-5)return false;
   const ring=p.v.map(x=>uv(f,x)),turns=ring.map((a,i)=>cross(a,ring[(i+1)%ring.length],[0,0]));
   return turns.every(t=>t>=-1e-7)||turns.every(t=>t<=1e-7)
  })
 }
-// ends: the original hole's closed flags. centre and ring are on the plane of f.
-function drillHole(solid,f,ring,low,high,ends,owner){
- const bottom=ends[0]?low:low-.01,top=ends[1]?high:high+.01,full=shellVolume(solid);
+// ends: the end planes. closed: the original hole's closed flags.
+function drillHole(solid,f,ring,ends,closed,owner){
+ const extend=closed.map(c=>c?0:.01),full=shellVolume(solid);
  const drill=scale=>{
   const q=ring.map(x=>mul(x,scale));
-  let tool;
-  try{tool=prism(f,q,bottom,top,q.length>=16)}catch{throw Error(unsupportedShape)}
-  const out=subtract(solid,tool);
-  if(!sameVolume(full-shellVolume(out),ringArea(q)*(high-low)))throw Error(holeConflict);
+  const out=subtract(solid,boreSolid(f,q,ends,extend));
+  if(!sameVolume(full-shellVolume(out),boreVolume(f,q,ends)))throw Error(holeConflict);
   return out
  };
  // A slightly larger hole must fit too, so that no wall of zero thickness remains.
@@ -19073,9 +19144,9 @@ function editHole(hole,owner,{diameter,widths={},shift=[0,0,0]}){
   ring=ring.map(x=>{const v=at(f,x);v[axis]=mid+(v[axis]-mid)*k;return uv(f,v)})
  }
  const filled=fillHole(own,hole,owner);
- const ends=[closedEnd(own,hole,hole.low),closedEnd(own,hole,hole.high)];
+ const closed=[closedEnd(own,hole,0),closedEnd(own,hole,1)];
  const moved={...f,o:add(f.o,sub(shift,mul(f.n,dp(shift,f.n))))};
- commitBody(owner,drillHole(filled,moved,ring,hole.low,hole.high,ends,owner))
+ commitBody(owner,drillHole(filled,moved,ring,hole.ends,closed,owner))
 }
 // Scale every vertex. A circle that becomes an ellipse loses its cylinder data.
 function reshape(parts,map,normalMap){
@@ -19119,14 +19190,20 @@ function tagRound(parts){
  }
 }
 // Fill the holes, change the outline, then drill the same holes again.
-function reshapeAroundHoles(own,owner,change,moveCentre,alongAxis,holes=findHoles(own)){
+// surface maps the faces at the ends of the holes, which may be slanted.
+function reshapeAroundHoles(own,owner,change,moveCentre,surface,holes=findHoles(own)){
  let solid=own;
  for(const h of holes)solid=fillHole(solid,h,owner);
  const changed=change(solid);
  let parts=changed;
  for(const h of holes){
-  const o=moveCentre(h.f.o),[low,high]=alongAxis(h);
-  parts=drillHole(parts,{...h.f,o},h.ring,low,high,[closedEnd(own,h,h.low),closedEnd(own,h,h.high)],owner)
+  const ends=h.ends.map(end=>{
+   if(!end)throw Error(unsupportedShape);
+   const e=frame(end.n,end.o),o=surface(end.o);
+   const along=v=>sub(surface(add(end.o,mul(v,10))),o);
+   return {o,n:unit(vec(along(e.u),along(e.v)))}
+  });
+  parts=drillHole(parts,{...h.f,o:moveCentre(h.f.o)},h.ring,ends,[closedEnd(own,h,0),closedEnd(own,h,1)],owner)
  }
  return parts
 }
@@ -19154,17 +19231,28 @@ function boxLike(own,data,holes){
   return area>=.6*data.size[(axis+1)%3]*data.size[(axis+2)%3]
  }))
 }
+// One body grows from its low side (the high side on internal axis 2, -Y).
+// Several bodies grow from the centre of their common extent on each axis, but
+// from their base in height when they stand on the ground, and never sink below it.
+// Returns the new coordinate of x.
+function scaleAlong(own,axis,k,{low,high},several){
+ let datum=several?(low[axis]+high[axis])/2:axis===2?high[axis]:low[axis],lift=0;
+ if(several&&axis===1){
+  const bottom=lowestZ(own);
+  if(Math.abs(bottom)<1e-4)datum=bottom;
+  else lift=Math.max(0,Math.min(0,bottom)-(datum+(bottom-datum)*k))
+ }
+ return x=>datum+(x-datum)*k+lift
+}
 function resizeDimension(axis,value){
  const data=partDimensions();
  if(!data)return;
  if(!Number.isFinite(value)||value<.01||value>100000)throw Error('0.01〜100000 mm の数値を入力してください。');
  if(Math.abs(value-data.size[axis])<.0005)return;
  // One body, or the members of one group, are resized together.
- const ids=new Set(data.parts.map(p=>p.face.owner)),groups=new Set([...ids].map(id=>bodyBundles.get(id)));
- if(ids.size>1&&(groups.size!==1||!groups.values().next().value))
-  throw Error('寸法を変更するボディまたはグループを1つだけ選択してください。');
+ // Several bodies are resized together as if grouped. Hidden members of a group follow.
+ const ids=new Set(expandBodies(data.parts.map(p=>p.face.owner)));
  const own=stock.filter(p=>ids.has(p.face.owner));
- const {low,high}=data,datum=axis===2?high[axis]:low[axis];
  // Reserve the local stretch operation for a single native solid.
  const simple=ids.size===1&&!own.some(p=>p.face.letterWall||p.face.imported);
  const holes=simple?findHoles(own):[];
@@ -19177,8 +19265,8 @@ function resizeDimension(axis,value){
    return
   }catch(e){if(e.message!==unsupportedShape)throw e}
  }
- const k=value/data.size[axis];
- const point=v=>v.map((x,i)=>i===axis?datum+(x-datum)*k:x);
+ const k=value/data.size[axis],move=scaleAlong(own,axis,k,data,ids.size>1);
+ const point=v=>v.map((x,i)=>i===axis?move(x):x);
  const normal=n=>n.map((x,i)=>i===axis?x/k:x);
  const scaled=solid=>reshape(solid,point,normal);
  // Use the group datum for every member, but rebuild holes in their own solid.
@@ -19193,7 +19281,7 @@ function resizeDimension(axis,value){
   try{
    // An oblique bore needs a new drilling axis and new end planes.
    if(round.some(h=>Math.abs(h.f.n[axis])>1e-9))throw Error(unsupportedShape);
-   const rebuilt=reshapeAroundHoles(parts,id,scaled,point,h=>[h.low,h.high],round);
+   const rebuilt=reshapeAroundHoles(parts,id,scaled,point,point,round);
    checkCutBoundary(rebuilt,unsupportedShape);
    const after=findHoles(rebuilt);
    for(const h of round){
@@ -19279,6 +19367,156 @@ function drawSelectionSize(map){
  }
  g.restore()
 }
+// Move a step, a pocket floor or another flat face along its normal.
+const blockedFace='面取り・フィレット・斜面に接しているため、この寸法は変更できません。';
+const levelConflict='他の形状と干渉するため、この寸法にはできません。';
+function moveLevel(own,axis,level,next){
+ const delta=next-level,at=v=>Math.abs(v[axis]-level)<1e-5,key=v=>v.map(n=>n.toFixed(4)).join();
+ const flats=own.filter(p=>Math.abs(p.face.n[axis])>1-1e-9&&at(p.v[0]));
+ if(!flats.length)return own;
+ // Follow seams at the same level, so that no crack opens beside the face.
+ const moved=new Set(flats.flatMap(p=>p.v.map(key)));
+ for(let size=0;size!==moved.size;){
+  size=moved.size;
+  for(const {v} of own)if(v.some(x=>at(x)&&moved.has(key(x))))for(const x of v)if(at(x))moved.add(key(x))
+ }
+ // A wall must keep some height, or the step or pocket would vanish.
+ const walls=new Set(own.filter(p=>Math.abs(p.face.n[axis])<1e-6&&p.v.some(v=>at(v)&&moved.has(key(v)))).map(p=>p.face));
+ for(const face of walls){
+  const beyond=own.filter(p=>p.face===face).flatMap(p=>p.v.map(v=>(v[axis]-level)*Math.sign(delta)));
+  const far=Math.max(...beyond);
+  if(far>1e-4&&Math.abs(delta)>far-.005)throw Error(levelConflict)
+ }
+ // The swept space must be empty when adding material and solid when removing it.
+ const up=[0,1,2].map(i=>i===axis?1:0),f=frame(up,zero),full=shellVolume(own);
+ for(const p of flats){
+  const ring=convexHull(p.v.map(x=>uv(f,x)));
+  if(ring.length<3||ringArea(ring)<1e-6)continue;
+  const adding=delta*p.face.n[axis]>0,end=next+(Math.sign(delta)*.01);
+  let tool;
+  try{tool=prism(f,ring,Math.min(level,end),Math.max(level,end),false)}catch{throw Error(unsupportedShape)}
+  const removed=full-shellVolume(subtract(own,tool));
+  if(!sameVolume(removed,adding?0:ringArea(ring)*Math.abs(end-level)))throw Error(levelConflict)
+ }
+ const map=v=>at(v)&&moved.has(key(v))?v.map((x,i)=>i===axis?next:x):v;
+ const faces=new Map();
+ try{return own.map(p=>{
+  if(!p.v.some(v=>at(v)&&moved.has(key(v))))return p;
+  const flat=Math.abs(p.face.n[axis])>1-1e-9&&at(p.v[0]),v=p.v.map(map);
+  if(!flat){
+   if(Math.abs(p.face.n[axis])>1e-6)throw Error(blockedFace);
+   let area=0;
+   for(let i=0;i<v.length;i++){
+    const turn=dp(vec(sub(v[(i+1)%v.length],v[i]),sub(v[(i+2)%v.length],v[(i+1)%v.length])),p.face.n);
+    if(turn<-1e-6)throw Error(levelConflict);
+    if(i>1)area+=dp(vec(sub(v[i-1],v[0]),sub(v[i],v[0])),p.face.n)
+   }
+   if(area<1e-6)throw Error(levelConflict)
+  }
+  let face=p.face;
+  if(flat){
+   if(!faces.has(face))faces.set(face,{...face,o:face.o.map((x,i)=>i===axis?next:x),sketchKey:undefined});
+   face=faces.get(face)
+  }
+  const patch={...p,face,v};
+  if(joinSources.has(p))joinSources.set(patch,joinSources.get(p));
+  return patch
+ })}catch(e){
+  if(e.message!==levelConflict)throw e;
+  return rebuildLevel(own,flats,axis,level,next)
+ }
+}
+// Slivers left by earlier cuts cannot always follow a moved vertex. Add or cut
+// the swept solid instead. Each flat face must then be convex.
+function rebuildLevel(own,flats,axis,level,next){
+ const up=[0,1,2].map(i=>i===axis?1:0),f=frame(up,zero),owner=own[0].face.owner,sign=Math.sign(next-level);
+ let solid=own;
+ for(const face of new Set(flats.map(p=>p.face))){
+  const patches=flats.filter(p=>p.face===face),ring=convexHull(patches.flatMap(p=>p.v.map(x=>uv(f,x))));
+  const area=patches.reduce((sum,p)=>sum+ringArea(p.v.map(x=>uv(f,x))),0);
+  if(ring.length<3||Math.abs(ringArea(ring)-area)>.01)throw Error(levelConflict);
+  // Overlap the side away from the sweep, so that no zero-thickness layer stays.
+  const adding=sign*face.n[axis]>0,start=level-sign*.01,full=shellVolume(solid);
+  let tool;
+  try{tool=prism(f,ring,Math.min(start,next),Math.max(start,next),false)}catch{throw Error(unsupportedShape)}
+  for(const p of tool)p.face.owner=owner;
+  if(adding){
+   const joined=cleanJoinedShell(unionShell(solid,tool),unsupportedShape);
+   const root=joinedFaceRoots(joined,unsupportedShape,new Set(solid.map(p=>p.face)));
+   solid=joined.map(p=>({...p,face:root(p.face)}))
+  }else{
+   solid=subtract(solid,tool);
+   for(const p of solid)if(p.face.owner==null)p.face.owner=owner
+  }
+  if(!sameVolume(shellVolume(solid)-full,(adding?1:-1)*ringArea(ring)*Math.abs(next-level)))throw Error(levelConflict)
+ }
+ return solid
+}
+// Edit a dimension between two levels or centres, or the length of a slanted edge.
+function editMeasure(change,value){
+ if(!Number.isFinite(value)||value<.01||value>100000)throw Error('0.01〜100000 mm の数値を入力してください。');
+ const data=partDimensions();
+ if(!data)return;
+ if(change.kind==='slope'){
+  const {a,b,owner}=change,d=sub(b,a),k=value/len(d),ids=new Set(expandBodies([owner]));
+  const own=stock.filter(p=>ids.has(p.face.owner)),box=bounds(own.flatMap(p=>p.v));
+  if(Math.abs(k-1)<1e-7)return;
+  const low=sub(box.mid,mul(box.size,.5)),high=add(box.mid,mul(box.size,.5));
+  const moves=d.map((x,i)=>Math.abs(x)>eps?scaleAlong(own,i,k,{low,high},ids.size>1):null);
+  const point=v=>v.map((x,i)=>moves[i]?moves[i](x):x);
+  commitBody(ids,reshape(own,point,n=>n.map((x,i)=>moves[i]?x/k:x)),false);
+  return
+ }
+ const {axis,from,to}=change,next=from+(Math.sign(to-from)||1)*value;
+ if(Math.abs(next-to)<.0005)return;
+ const ids=new Set(expandBodies(data.parts.map(p=>p.face.owner)));
+ const own=stock.filter(p=>ids.has(p.face.owner));
+ const circles=change.kind==='centre'&&new Set(change.cylinders||data.circles.filter(ref=>
+  Math.abs(ref.axis[axis])<1e-6&&Math.abs(ref.line[0][axis]-to)<1e-3).map(ref=>ref.cylinder));
+ const shift=[0,1,2].map(i=>i===axis?next-to:0);
+ let changed=false;
+ const result=bodyGroups(own).flatMap(({parts})=>{
+  const owner=parts[0].face.owner;
+  let out=parts;
+  if(!circles)out=moveLevel(parts,axis,to,next);
+  else{
+   const holes=findHoles(parts).filter(h=>h.walls.some(p=>circles.has(p.face.cylinder)));
+   const done=new Set(holes.flatMap(h=>h.walls.map(p=>p.face.cylinder)));
+   const bosses=[...circles].filter(c=>!done.has(c)&&parts.some(p=>p.face.cylinder===c));
+   if(holes.length)out=reshapeAroundHoles(out,owner,solid=>solid,o=>add(o,shift),v=>v,holes);
+   for(const c of bosses)out=bossShell(out,owner,c,1,shift)
+  }
+  changed||=out!==parts;
+  return out
+ });
+ if(!changed)throw Error('この寸法は変更できません。');
+ commitBody(ids,result)
+}
+// Replace a boss by one with another radius or position.
+function bossShell(own,owner,cylinder,k,shift=[0,0,0]){
+ const {o,axis,radius}=cylinder,walls=own.filter(p=>p.face.cylinder===cylinder);
+ const f=frame(axis,o),heights=walls.flatMap(p=>p.v.map(v=>dp(sub(v,o),axis)));
+ const low=Math.min(...heights),high=Math.max(...heights),rim=new Map();
+ for(const p of walls)for(const v of p.v){
+  const q=uv(f,v);
+  if(Math.abs(Math.hypot(...q)-radius)<1e-4)rim.set(q.map(n=>n.toFixed(4)).join(),q)
+ }
+ const ring=convexHull([...rim.values()]),large=ring.map(x=>mul(x,k));
+ const boss=(q,origin)=>{
+  const tool=prism(origin,q,low,high,true);
+  for(const p of tool)p.face.owner=owner;
+  return tool
+ };
+ const base=subtract(own,boss(ring,f));
+ for(const p of base)if(p.face.owner==null)p.face.owner=owner;
+ if(!sameVolume(shellVolume(own)-shellVolume(base),ringArea(ring)*(high-low)))throw Error(unsupportedShape);
+ const moved={...f,o:add(f.o,sub(shift,mul(f.n,dp(shift,f.n))))};
+ const joined=cleanJoinedShell(unionShell(base,boss(large,moved)),unsupportedShape);
+ if(!sameVolume(shellVolume(joined)-shellVolume(base),ringArea(large)*(high-low))||!connected(joined))
+  throw Error(levelConflict);
+ const root=joinedFaceRoots(joined,unsupportedShape,new Set(base.map(p=>p.face)));
+ return joined.map(p=>({...p,face:root(p.face)}))
+}
 // Change the diameter of an outer cylinder: the whole body, or a boss on it.
 function editCylinder(cylinder,owner,diameter){
  if(!(diameter>=.1&&diameter<=100000))throw Error('0.1〜100000 mm の直径を入力してください。');
@@ -19290,28 +19528,10 @@ function editCylinder(cylinder,owner,diameter){
  if(round){
   const point=v=>add(v,mul(radial(v),k-1));
   const normal=n=>add(mul(axis,dp(n,axis)*k),sub(n,mul(axis,dp(n,axis))));
-  commitBody(owner,reshapeAroundHoles(own,owner,solid=>reshape(solid,point,normal),v=>v,h=>[h.low,h.high]));
+  commitBody(owner,reshapeAroundHoles(own,owner,solid=>reshape(solid,point,normal),v=>v,point));
   return
  }
- const f=frame(axis,o),heights=walls.flatMap(p=>p.v.map(v=>dp(sub(v,o),axis)));
- const low=Math.min(...heights),high=Math.max(...heights),rim=new Map();
- for(const p of walls)for(const v of p.v){
-  const q=uv(f,v);
-  if(Math.abs(Math.hypot(...q)-radius)<1e-4)rim.set(q.map(n=>n.toFixed(4)).join(),q)
- }
- const ring=convexHull([...rim.values()]),large=ring.map(x=>mul(x,k));
- const boss=q=>{
-  const tool=prism(f,q,low,high,true);
-  for(const p of tool)p.face.owner=owner;
-  return tool
- };
- const base=subtract(own,boss(ring));
- for(const p of base)if(p.face.owner==null)p.face.owner=owner;
- if(!sameVolume(shellVolume(own)-shellVolume(base),ringArea(ring)*(high-low)))throw Error(unsupportedShape);
- const joined=cleanJoinedShell(unionShell(base,boss(large)),unsupportedShape);
- if(!sameVolume(shellVolume(joined)-shellVolume(base),ringArea(large)*(high-low)))throw Error(unsupportedShape);
- const root=joinedFaceRoots(joined,unsupportedShape,new Set(base.map(p=>p.face)));
- commitBody(owner,joined.map(p=>({...p,face:root(p.face)})))
+ commitBody(owner,bossShell(own,owner,cylinder,k))
 }
 // Fields of a hole: diameter, widths and position along the model axes.
 function holeFields(h,data){
@@ -19352,7 +19572,8 @@ function closeDimensionEditor(apply){
     else change.shift[axis]=(values[i]-initial)*(axis===2?-1:1)
    });
    editHole(hit.hole,hit.owner,change)
-  }else if(hit.cylinder)editCylinder(hit.cylinder,hit.owner,values[0]);
+  }else if(hit.change)editMeasure(hit.change,values[0]);
+  else if(hit.cylinder)editCylinder(hit.cylinder,hit.owner,values[0]);
   else resizeDimension(hit.axis,values[0]);
  }catch(e){tell(e instanceof RangeError?'形状が複雑なため処理できません。':e.message);draw()}
 }
@@ -19401,7 +19622,8 @@ c.addEventListener('pointerdown',e=>{
  e.preventDefault();e.stopImmediatePropagation();
  const second=dimensionTap&&dimensionTap.key===hit.key&&e.timeStamp-dimensionTap.time<500;
  dimensionTap=second?null:{key:hit.key,time:e.timeStamp};
- if(second)openDimensionEditor(hit,isIPad||e.pointerType==='touch'||e.pointerType==='pen')
+ if(!second)return;
+ openDimensionEditor(hit,isIPad||e.pointerType==='touch'||e.pointerType==='pen')
 },true);
 c.addEventListener('dblclick',e=>{
  if(canEditDimension()&&dimensionHit(...point(e)))e.stopImmediatePropagation()
